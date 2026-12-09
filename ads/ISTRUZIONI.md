@@ -98,7 +98,25 @@ idea: ogni annuncio deve cambiare **formato, immagine e messaggio**, non solo un
 **Struttura su Meta** (decisa da Vincenzo):
 - **Gruppo ampio**: almeno **20 annunci**, indiretti e diretti insieme, tutti i formati qui sotto.
 - **Gruppo remarketing** (solo se il Pixel è installato e i pubblici esistono): **4-6 annunci** per chi ha già
-  visitato il sito: testimonianze, offerta, obiezioni, prove. Escludi chi ha già lasciato il contatto o comprato.
+  visitato il sito: testimonianze, offerta, obiezioni, prove. Come funziona nel dettaglio: sotto, "Il remarketing".
+
+**Il remarketing**
+1. **Chi lo vede**: i **visitatori del sito degli ultimi 180 giorni** (se quel pubblico manca, quelli degli ultimi
+   30). È il pubblico del Pixel su tutto il sito, non solo su chi ha letto l'advertorial: un pubblico "lettori
+   dell'advertorial" richiederebbe un evento dedicato del Pixel su quella pagina, che oggi non creiamo.
+2. **Chi è escluso**: nelle campagne **contatti** e **traffico** chi ha già lasciato il contatto dal sito negli
+   ultimi 180 giorni; nelle campagne **vendite** chi ha già comprato negli ultimi 180 giorni. Settore sanitario: solo
+   i visitatori, nessuna esclusione per eventi (i pubblici degli eventi non si creano).
+3. **Budget e ottimizzazione**: un budget suo, separato dal gruppo ampio (segnaposto 3 €/giorno se non deciso);
+   ottimizza sullo stesso evento della campagna.
+4. **Quando viene saltato**: se il Pixel non è installato o i pubblici non esistono ancora, il workflow crea solo il
+   gruppo ampio e lo scrive nell'avviso, con l'ID della campagna. Quando i pubblici ci sono (workflow "Pubblici
+   Meta"), si crea **solo il gruppo remarketing in quella campagna**: stessa chiamata con `campagna_id` e
+   `gruppi: [{ "tipo": "remarketing", "annunci": [...] }]` (sezione 8). Non serve un nuovo lavoro e non si crea una
+   nuova campagna.
+5. **Pubblici piccoli**: i pubblici si riempiono solo con le visite al sito. Con poche visite al mese il remarketing
+   spende poco o niente: per un cliente nuovo scrivilo nella strategia e metti la quota di budget sul gruppo ampio,
+   rimandando il remarketing a quando il pubblico è cresciuto (indicalo come prossimo passo, non come promessa).
 
 **Gli angoli prima dei formati.** Scegli **4-5 angoli** dalla base (sezione 2): il **problema** (indiretti), il
 **desiderio**, l'**obiezione** principale, la **prova** (risultati veri, processo, recensioni vere), l'**offerta**
@@ -338,7 +356,7 @@ metterci niente di indispensabile.
 ## 7. La strategia
 
 Sezione "La strategia" della pagina, in linguaggio da cliente:
-1. **Il percorso**: indiretti al pubblico freddo, che porta all'advertorial; remarketing di chi ha letto; diretti che
+1. **Il percorso**: indiretti al pubblico freddo, che porta all'advertorial; remarketing di chi ha visitato il sito; diretti che
    portano alla landing dell'offerta. Descrivi i pubblici in parole (interessi, zona, chi ha visitato), senza
    promettere che esistano o quanto costino.
 2. **I test, una variabile alla volta**:
@@ -405,6 +423,9 @@ Meta"** (id **`rh7c1OwqB1JROzNu`**): `execute_workflow`, `executionMode: "produc
 - `gruppi`: `[{ "tipo": "ampio", "budget_giornaliero_eur": <solo se deciso>, "annunci": [...] }, { "tipo": "remarketing", "annunci": [...] }]`.
   Fino a **50 annunci per gruppo**. Il remarketing usa i pubblici del Pixel creati da "Pubblici Meta": se mancano,
   il workflow salta quel gruppo e lo dice; ometti il remarketing se il Pixel non è installato;
+- `campagna_id` (facoltativo): l'ID di una campagna già creata da noi per questo cliente (da `risultato.meta_pausa`).
+  Con questo il workflow **non crea una nuova campagna** e aggiunge in quella solo i gruppi richiesti: serve per
+  creare il remarketing saltato. Il database controlla che la campagna sia nostra e di quel cliente;
 - ogni annuncio: `{ codice, formato, testo, titolo, descrizione, cta, link, ... }` con, secondo il `formato`:
   - `"immagine"` (text static, simple static, grafiche, testimonianze): `immagine_url` oppure `immagine_base64`;
   - `"carosello"`: `schede: [{ immagine_url | immagine_base64, titolo, descrizione, link }]`, da 2 a 10;
