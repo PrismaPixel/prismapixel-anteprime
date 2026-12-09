@@ -73,8 +73,8 @@ il regalo che sa di già visto, il tavolo che non si trova.
 | livello | creatività | strategia | tempo indicativo |
 |---|---|---|---|
 | `prima` | **2 indiretti** (stesso testo, 2 tipi di immagine diversi: il primo test) + **2 diretti come grafiche** (sezione 5b: 2 principi diversi) | percorso, primi 2 test, metriche e regole, prime 4 settimane | 25-35 min |
-| `completa` | **4-5 indiretti** (3 tipi di immagine + 2 attacchi del testo sull'immagine più forte) + **4 grafiche** (diretti e remarketing, una per principio scelto) | strategia completa: pubblici, sequenza dei test, budget in percentuale, convenzione dei nomi, piano di 4 settimane, brief dell'advertorial | 45-60 min |
-| `mese` (cliente in abbonamento) | **le grafiche di `brief.contenuti`** (8 o 16), dirette e indirette, sulle offerte e sui pubblici del mese; immagini guida generate seguendo la reference con la lista scatti, oppure le foto rifatte dal cliente se le ha già caricate (sezione 5) | **test A/B del mese** (una variabile) e **nota di ottimizzazione** dai dati del mese (workflow «Dati Meta Ads», id `SNyf2JhKdBX3H1Cl`: `execute_workflow` con `triggerNodeName: "Richiesta dati Meta"` e `body: { "job_id": "<il tuo job_id>" }`, poi leggi i nodi `Riepilogo` o `Non disponibile`; legge il mese appena chiuso e prende l'account solo dagli accessi del cliente. Se risponde che l'account non è collegato, scrivi che i dati mancano): cosa spegnere, cosa scalare, cosa provare. Lancio e budget li fa Vincenzo in Meta | 60-120 min |
+| `completa` | **il mix dei formati della sezione 3b**: almeno **20 annunci** nel gruppo ampio (indiretti e diretti insieme) + **4-6** nel remarketing | strategia completa: pubblici, sequenza dei test, budget in percentuale, convenzione dei nomi, piano di 4 settimane, brief dell'advertorial, script e brief per UGC e founder-led | 90-150 min |
+| `mese` (cliente in abbonamento) | **il mix dei formati della sezione 3b** sulle offerte e sui pubblici del mese: una nuova ondata di almeno 20 annunci (le grafiche di `brief.contenuti`, 8 o 16, ne fanno parte), senza ripetere i concetti dei mesi prima che non hanno funzionato; immagini guida generate seguendo la reference con la lista scatti, oppure le foto rifatte dal cliente se le ha già caricate (sezione 5) | **test A/B del mese** (una variabile) e **nota di ottimizzazione** dai dati del mese (workflow «Dati Meta Ads», id `SNyf2JhKdBX3H1Cl`: `execute_workflow` con `triggerNodeName: "Richiesta dati Meta"` e `body: { "job_id": "<il tuo job_id>" }`, poi leggi i nodi `Riepilogo` o `Non disponibile`; legge il mese appena chiuso e prende l'account solo dagli accessi del cliente. Se risponde che l'account non è collegato, scrivi che i dati mancano): cosa spegnere, cosa scalare, cosa provare. Lancio e budget li fa Vincenzo in Meta | 90-150 min |
 | `revisione` | riparti dall'anteprima `token_precedente` (contratto, sezione 3) e applica `modifiche_richieste` | | 10-20 min |
 
 Per ogni creatività:
@@ -86,6 +86,59 @@ Per ogni creatività:
 - **destinazione**: advertorial, landing dell'offerta, DM o modulo;
 - **etichette**: tipo, tipo di immagine, attacco del testo, fase del percorso, codice del test;
 - una riga **"perché funziona"** per il cliente.
+
+## 3b. Il mix dei formati (`completa` e `mese`): 20+ annunci per gruppo
+
+Su Meta oggi **la creatività fa il targeting**: il sistema che sceglie a chi mostrare gli annunci (Andromeda) abbina
+ogni annuncio alle persone a cui il suo contenuto parla. Per questo un gruppo **ampio** (Advantage+, nessun
+interesse) con **molte idee davvero diverse** trova da solo i pubblici: gli indiretti trovano chi non sa ancora di
+avere il problema, i diretti chi è pronto a comprare. Dieci varianti della stessa immagine contano come una sola
+idea: ogni annuncio deve cambiare **formato, immagine e messaggio**, non solo un dettaglio.
+
+**Struttura su Meta** (decisa da Vincenzo):
+- **Gruppo ampio**: almeno **20 annunci**, indiretti e diretti insieme, tutti i formati qui sotto.
+- **Gruppo remarketing** (solo se il Pixel è installato e i pubblici esistono): **4-6 annunci** per chi ha già
+  visitato il sito: testimonianze, offerta, obiezioni, prove. Escludi chi ha già lasciato il contatto o comprato.
+
+**Gli angoli prima dei formati.** Scegli **4-5 angoli** dalla base (sezione 2): il **problema** (indiretti), il
+**desiderio**, l'**obiezione** principale, la **prova** (risultati veri, processo, recensioni vere), l'**offerta**
+(solo se reale e nel brief). Ogni angolo esce in **formati diversi**: è la matrice **angoli × formati** che va
+nella pagina.
+
+**Il mix del gruppo ampio** (circa 24 annunci; adatta i numeri al materiale, ma resta sopra 20):
+
+| formato | codice | n. | cosa è | materiale |
+|---|---|---|---|---|
+| **Text static** | `TXT` | 4 | solo testo su fondo pieno: una domanda, una nota scritta a mano, un finto post o messaggio, una lista "3 errori che…" | nessuno: si carica sempre |
+| **Simple static** | `SMP` | 4 | foto vera + un titolo breve, niente altro | foto del cliente |
+| **Static disegnato** | `GRA` | 4 | le grafiche della sezione 5b, un principio psicologico ciascuna | foto vera o solo grafica |
+| **Carosello** | `CAR` | 3 | 3-5 schede: problema → soluzione, i passi, domande frequenti, prima e adesso, "cosa include" | schede grafiche o foto vere |
+| **Animated** | `ANI` | 3 | 6-10 secondi: testo che entra parola per parola, zoom lento su una foto, numeri che salgono. Fatto in HTML e registrato in video (Playwright + ffmpeg), **mai persone generate** | foto o grafica |
+| **Video** | `VID` | 2 | montaggio 15-30 s dal girato del cliente (agente `video_montaggio`) | girato del cliente |
+| **UGC** | `UGC` | 2 | una persona vera che parla in camera del problema e di come l'ha risolto | **solo persone vere**: creator pagati o clienti, con consenso. Tu scrivi script e brief |
+| **Founder-led** | `FDR` | 1 | il titolare racconta perché fa questo lavoro o smonta un mito del settore | il titolare: tu scrivi script e inquadrature |
+| **Testimonianza** | `TST` | 1-2 | una recensione vera in grafica (stelle, frase, nome come appare nella fonte) o il video di un cliente vero | **solo recensioni vere**, con la fonte. Mai inventate, mai "ritoccate" nel senso |
+
+**Regole di onestà per i formati con persone.** UGC, founder-led e testimonianze **non si fanno mai con persone
+generate dall'AI** che sembrano clienti o titolari: sarebbe ingannevole verso il pubblico e contro le regole di Meta.
+Per questi formati prepari solo **script** (hook nei primi 2 secondi, 20-40 secondi, sottotitoli), **brief per il
+creator** (cosa mostrare, cosa non dire, nessuna promessa di risultato) e **lista inquadrature**; il video arriva
+dopo e si carica con un'ondata. Le recensioni le prendi solo da fonti pubbliche verificabili (Google, Trustpilot,
+pagine del cliente) o dal brief, e scrivi la fonte nelle note.
+
+**Il primo caricamento** porta tutto ciò che è già pronto (di solito 18-20 annunci: text statics, grafiche, caroselli,
+animati, testimonianze, simple statics se ci sono le foto vere). Video, UGC e founder-led entrano in **ondate**
+quando arriva il girato (sezione 8, "Ondate").
+
+**Nomi**: `FORMATO_ANGOLO_ATTACCO_v1`, per esempio `CAR_Obiezione_Domanda_v1`, `TXT_Problema_Nota_v2`. Così nei dati
+si legge subito quale formato e quale angolo funzionano.
+
+**Nella pagina** per il cliente: la matrice angoli × formati, tutti gli annunci come nel feed (i caroselli scorrono,
+gli animati e i video si vedono), e la sezione **"Cosa ci serve da voi"**: foto da rifare, video da girare con gli
+script, recensioni da autorizzare.
+
+**Budget**: scrivi nella strategia che con 20+ annunci un budget minimo fa girare solo 2-3 annunci; se il budget è
+piccolo, consiglia di caricarli a ondate (prima i 10-12 più diversi, poi gli altri) invece di aggiungere gruppi.
 
 ## 4. Gli indiretti: scegliere l'immagine dal problema
 
@@ -349,25 +402,39 @@ Meta"** (id **`rh7c1OwqB1JROzNu`**): `execute_workflow`, `executionMode: "produc
 `triggerNodeName: "Richiesta annunci"`, `inputs: { "webhookData": { "method": "POST", "body": { ... } } }` con:
 - `job_id`: il tuo `job_id`. Account pubblicitario e Pagina li prende il workflow dagli accessi del cliente: **non
   passarli mai tu**;
-- `annunci`: fino a 10, uno per creatività, **solo quelli con la foto vera del cliente** (rifatta dalla lista scatti
-  o già sua): gli annunci con un'immagine guida generata **non si caricano mai**, nemmeno in pausa. Se non ce n'è
-  nessuno, non chiamare il workflow e scrivi nelle note "meta: niente da caricare, mancano le foto rifatte".
-  Ogni annuncio: `{ codice, testo, titolo, descrizione, cta, link, immagine_url | immagine_base64 }`. `testo` è il testo principale intero; `cta` è la scritta del pulsante in italiano
-  ("Scopri di più", "Prenota", "Contattaci", "Iscriviti", "Acquista", "Richiedi preventivo"); `link` è la pagina vera
-  di destinazione (https, con i parametri UTM della convenzione dei nomi). Per le foto passa `immagine_url` col link
-  `.png` a piena risoluzione; per le grafiche fatte in HTML esporta il PNG a 1080 px con Playwright e passalo come
-  `immagine_base64`;
-- `budget_giornaliero_eur` solo se il cliente l'ha deciso (altrimenti il workflow mette 5 € come segnaposto e lo
-  dice); `paesi` (codici ISO, predefinito `["IT"]`).
-- `obiettivo`: `contatti` (evento `LEAD`, o `CONTACT` / `SCHEDULE` in `evento`), `vendite` (`PURCHASE` o
-  `INITIATED_CHECKOUT`) o `traffico`; predefinito `auto` = contatti. Il workflow ottimizza sull'evento del Pixel
-  **solo se il Pixel è installato nel sito**; altrimenti, e sempre per il settore sanitario, fa una campagna sul
-  traffico e lo spiega nell'avviso.
-Il workflow crea campagna, un gruppo e gli annunci **tutti in pausa**: non parte nessuna spesa.
+- `gruppi`: `[{ "tipo": "ampio", "budget_giornaliero_eur": <solo se deciso>, "annunci": [...] }, { "tipo": "remarketing", "annunci": [...] }]`.
+  Fino a **50 annunci per gruppo**. Il remarketing usa i pubblici del Pixel creati da "Pubblici Meta": se mancano,
+  il workflow salta quel gruppo e lo dice; ometti il remarketing se il Pixel non è installato;
+- ogni annuncio: `{ codice, formato, testo, titolo, descrizione, cta, link, ... }` con, secondo il `formato`:
+  - `"immagine"` (text static, simple static, grafiche, testimonianze): `immagine_url` oppure `immagine_base64`;
+  - `"carosello"`: `schede: [{ immagine_url | immagine_base64, titolo, descrizione, link }]`, da 2 a 10;
+  - `"video"` (animated, video, UGC, founder-led): `video_url` (link https al file .mp4) oppure `video_base64`
+    (solo per file sotto ~10 MB, come gli animati), più `copertina_url` o `copertina_base64` (un fotogramma forte).
+  `testo` è il testo principale intero; `cta` è la scritta del pulsante in italiano ("Scopri di più", "Prenota",
+  "Contattaci", "Iscriviti", "Acquista", "Richiedi preventivo"); `link` è la pagina vera di destinazione (https, con i
+  parametri UTM della convenzione dei nomi). Le grafiche fatte in HTML si esportano in PNG a 1080 px con Playwright e
+  si passano come `immagine_base64`; gli animati si registrano in MP4 (H.264, 1080×1350 o 1080×1920, 6-10 s) e si
+  passano come `video_base64`.
+- **Solo materiale vero**: gli annunci con un'immagine guida generata **non si caricano mai**, nemmeno in pausa,
+  finché il cliente non manda la foto vera; text statics, grafiche senza foto generate, caroselli di schede grafiche,
+  animati senza persone e testimonianze da recensioni vere sì. Se non c'è niente da caricare, non chiamare il workflow
+  e scrivi nelle note "meta: niente da caricare" con il motivo;
+- `paesi` (codici ISO, predefinito `["IT"]`) e `obiettivo`: `contatti` (evento `LEAD`, o `CONTACT` / `SCHEDULE` in
+  `evento`), `vendite` (`PURCHASE` o `INITIATED_CHECKOUT`) o `traffico`; predefinito `auto` = contatti. Il workflow
+  ottimizza sull'evento del Pixel **solo se il Pixel è installato nel sito**; altrimenti, e sempre per il settore
+  sanitario, fa una campagna sul traffico e lo spiega nell'avviso. Senza budget deciso mette un segnaposto (5 € il
+  gruppo ampio, 3 € il remarketing) e lo dice.
+Il workflow crea campagna, gruppi e annunci **tutti in pausa**: non parte nessuna spesa. I video richiedono circa 2
+minuti in più (Meta li elabora prima di poterli usare).
 Avvisa Vincenzo su Telegram con il link a Gestione inserzioni; pubblico, posizionamenti, budget e accensione li decide
 lui. Leggi il nodo `Risultato` (o `Errore`) con `get_workflow_execution` e scrivi nelle note
-`meta: <n> annunci in pausa, campagna <id>` oppure il motivo per cui non è stato fatto (es. "account Meta del cliente
-non collegato"). Una seconda chiamata per lo stesso lavoro viene rifiutata: non ripetere.
+`meta: <n> annunci in pausa (<formati>), campagna <id>, gruppi <id>` oppure il motivo per cui non è stato fatto (es.
+"account Meta del cliente non collegato"). Una seconda chiamata per lo stesso lavoro viene rifiutata: non ripetere.
+
+**Ondate** (video, UGC, founder-led arrivati dopo, nuove foto vere, il lavoro `mese`): stessa chiamata con
+`gruppo_id` (l'ID del gruppo già creato, dal `risultato.meta_pausa.gruppi` del lavoro precedente) e `annunci: [...]`
+al posto di `gruppi`. Il workflow aggiunge gli annunci **in pausa** a quel gruppo, senza creare campagna né gruppi.
+Non superare i 50 annunci attivi per gruppo: prima di un'ondata grande, nelle note chiedi a Vincenzo quali spegnere.
 
 - Pubblicazione, esito e Agent OS come da contratto (sezioni 3, 4 e 4b), con `fonte: agente_annunci_ads`.
   - `descrizione` (per il venditore, 2-3 frasi): quante creatività, il problema scelto per gli indiretti e il primo test.
