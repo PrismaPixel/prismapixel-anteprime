@@ -202,7 +202,13 @@ c'è soprattutto una persona che parla in camera. Per `senza_volto` resta il met
    - Su Linux la skill non ritaglia la persona: i titoli stanno sopra la testa. Mettili dove non coprono gli occhi.
 6. `short.py plan` → `short.py check` (correggi ogni nota, al massimo 3 giri) → `short.py look` (guarda il foglio
    con Read, fotogramma per fotogramma: testo sul volto, titolo in ritardo, scene ferme) → `short.py video`.
-   Copia `DIR/motion/<nome>.mp4` come `bozza-1.mp4` (già 1080 × 1920: per il livello `prima` va bene come bozza e
+   Fai iniziare le scene sui giunti tra le clip (le righe `master … recording` stampate da `motion_parlato.py`, o
+   `mappa.json`): un cambio di scena a metà clip e un giunto poco dopo fanno due stacchi ravvicinati, e `check` li
+   segnala come jump cut. Nei `T('…')` usa le parole come le ha scritte la trascrizione: con Parakeet i numeri
+   arrivano spesso in lettere (`T('Uno')`, `T('tre')`), non in cifre come nell'esempio.
+   Il video di `short.py` esce molto pesante (crf 11, circa 250 MB): ricomprimilo prima della consegna
+   (`ffmpeg -i DIR/motion/<nome>.mp4 -c:v libx264 -crf 21 -preset medium -c:a aac -b:a 160k -movflags +faststart bozza-1.mp4`).
+   Copia così `DIR/motion/<nome>.mp4` come `bozza-1.mp4` (già 1080 × 1920: per il livello `prima` va bene come bozza e
    come finale) e prendi la copertina da un fotogramma con il titolo più forte.
 7. Nella pagina e nelle note scrivi `motore: talking-short-ae`, le scene usate con il momento in cui entrano e i
    fatti da confermare. Nel `risultato` metti `"stile_montaggio": "grafico"` e in `grafiche` i tipi di scena usati.
