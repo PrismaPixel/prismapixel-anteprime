@@ -15,6 +15,8 @@ Strumenti, tutti in `montaggio/`:
 - `script/` (Python): `prepara.py` → `trascrivi.py` → `tagli.py` → `persona.py --girato` → `applica.py` →
   `persona.py` → `zone.py` → `rendi_grafiche.py` → `didascalie.py` (skill Omnedia Captions, in
   `didascalie/`) → `componi.py` → `controlla.py`.
+  Stile `grafico` con la persona in camera: `applica.py --alta` → `motion_parlato.py` → skill **talking-short-ae**
+  (sezione 4c; la skill non è nel repository, si scarica dal bucket privato).
   Ogni script ha l'aiuto in cima (`python3 script/X.py -h`); tutti usano `--lavoro /tmp/lavoro/<slug>/montaggio`.
 - `motion/`: `tema.css` (variabili di colori e font), `motore.js` (tempo fermato fotogramma per fotogramma),
   `componenti.html` (i 15 componenti verticali, da copiare), `CATALOGO.md` (quando usarli), `scena-modello.html`.
@@ -81,7 +83,9 @@ nelle note** (tagli in dubbio, fatti da confermare, grafiche). Le correzioni arr
    cammina). Stringi solo se il file è 4K (avviso di `applica.py` se la qualità cala).
 5. **Monta**: `applica.py` → `montato.mp4` e `parole_montate.json` (i tempi da usare da qui in poi).
    Poi `persona.py` sul montato → `persona.json`.
-6. **Quanta grafica** (sezione 4: `naturale`, `leggero` o `grafico`), poi, solo se servono grafiche, **stile**
+6. **Quanta grafica** (sezione 4: `naturale`, `leggero` o `grafico`). Con `grafico` e impaginazione `volto` (o
+   `misto` con la persona in camera per la maggior parte del video) segui la **sezione 4c** al posto dei passi 6-11 e
+   torna al passo 12. Altrimenti, solo se servono grafiche, **stile**
    (sezione 5); scrivi `piano.json` con lo stile, le grafiche e le didascalie. Con `naturale` salta Pinterest, zone,
    scena e `rendi_grafiche.py`: restano tagli, didascalie complete tutte bianche e controlli.
 7. **Zone**: `zone.py` → `zone.json`: per ogni grafica il riquadro libero accanto alla persona (normale, compatta o
@@ -117,7 +121,7 @@ animate: deve sembrare girato da una persona, non prodotto da un'agenzia. Scegli
 |---|---|---|---|
 | **`naturale`** (il default) | persona che parla in modo spontaneo, dietro le quinte, racconto di scoperta, testimonianza vera, vlog, luogo o lavoro che parlano da soli, contenuti emotivi | **nessuna** (niente Pinterest, niente scena tranne i sottotitoli) | complete, `active-word-highlight` **tutto bianco**: frase come detta, nessun colore |
 | `leggero` | video con un dato o un'offerta da far ricordare, ma girato in modo naturale | **al massimo 2**: di solito il dato e l'invito finale, piccoli e brevi | complete, `active-word-highlight` con la parola detta in giallo |
-| `grafico` | spiegazioni, tutorial, passi, confronti, numeri, prezzi, format educativi | 2-4 in un video da 30-45 s | complete, `yellow-authority`: bianco calmo, giallo solo dove conta, titoli e liste quando si elenca |
+| `grafico` | spiegazioni, tutorial, passi, confronti, numeri, prezzi, format educativi | con la persona in camera: **talking-short-ae** (sezione 4c), un titolo o una scena per ogni idea; senza volto: 2-4 componenti in un video da 30-45 s | con la persona in camera: quelle della skill (piccole, parola per parola); senza volto: `yellow-authority` |
 
 - Nel dubbio, `naturale`. Si sale di stile solo se il contenuto lo chiede (c'è davvero un numero, dei passi, un
   confronto) o se il brief lo dice. Se il cliente ha scritto di volere video "veri", "spontanei", "senza effetti",
@@ -163,6 +167,45 @@ animate: deve sembrare girato da una persona, non prodotto da un'agenzia. Scegli
   parte (`svela` o `frase`), solo negli stili che le ammettono. `script/sottotitoli.py` (HTML, tre preset) resta solo
   di riserva, se Remotion non si può usare: scrivilo nelle note.
 - Invito finale: l'azione vera del brief (`cta`), con le parole di chi guarda (contratto, sezione 6).
+
+## 4c. Stile `grafico` con la persona in camera: talking-short-ae
+
+Vincenzo ha scelto questo metodo dopo il confronto del 29 dicembre 2026. Vale quando lo stile è `grafico` e nel video
+c'è soprattutto una persona che parla in camera. Per `senza_volto` resta il metodo delle sezioni 4b-5.
+
+1. **Scarica la skill** (non è nel repository e non ci va mai): trigger `Officina · scarica strumento`, body
+   `{"codice": "<girato.codice>", "nome": "talking-short-ae.zip"}` → `{url}` (3 ore);
+   `curl -fSL -o /tmp/strumenti/talking-short-ae.zip "<url>"`. Se non risponde: esito `errore` con il motivo, mai
+   rifare le grafiche a mano.
+2. Dopo i passi 1-4 (prepara, trascrivi e correggi `parole.json`, tagli, inquadratura): `applica.py --alta`
+   → `montato_alto.mp4` (2160 × 3840 se il girato è 4K) e `parole_montate.json`.
+3. `motion_parlato.py --lavoro DIR --skill /tmp/strumenti/talking-short-ae.zip --titolo <font> --testo <font>
+   --serif <font> --accento "#<colore>" --nome <slug>`: font Google del cliente (titolo, testo, un serif per la
+   targhetta), accento = il colore principale del brand. Crea `DIR/motion` con parole, teste, font e colori.
+4. Leggi per intero `/tmp/strumenti/talking-short-ae/SKILL.md`, `references/scenes.md`, `references/taste.md` e
+   `references/example_plan.py`. Un esempio già approvato da Vincenzo: `montaggio/motion-parlato/esempio_plan.py`.
+   Scrivi `DIR/motion/plan.py`: una scena per ogni idea detta, titoli sulla parola che li nomina, scene di movimento
+   (`roll`, `counter`, `steps`, `ticks`...) solo dove la frase descrive un movimento, un numero o un elenco.
+5. Regole nostre, che vincono sulla skill:
+   - **Mai inquadrature generate** (`gen`, labiale sincronizzato, una seconda angolazione inventata): si usa solo il
+     girato del cliente. Clip dell'agente Video AI solo se il brief le porta, dichiarate.
+   - **Niente musica** (sezione 7) e niente progetto After Effects.
+   - Il testo dei titoli e dei sottotitoli è quello detto. Un titolo può riassumere (`says=` con le parole dette), ma
+     non aggiungere promesse, numeri o fatti che la persona non ha detto.
+   - **Ogni grafica disegna la frase detta**: guarda il video senza audio e chiediti se si capisce cosa sta dicendo.
+     Se no, la grafica è decorazione e si toglie o si cambia.
+   - Una sola cosa principale per inquadratura; la grafica arriva sulla parola (o 8-14 fotogrammi prima), mai dopo.
+   - Ogni cambio di inquadratura ha un motivo (nuova idea, parola forte, scena di movimento): scrivilo nel nome
+     della scena.
+   - Sottotitoli scuri (`dark=True`) se dietro c'è una maglia o una parete chiara; tutto dentro la zona utile dei
+     Reels (niente testo nei 250 px in basso e nei 220 px in alto, lontano dalla colonna dei pulsanti a destra).
+   - Su Linux la skill non ritaglia la persona: i titoli stanno sopra la testa. Mettili dove non coprono gli occhi.
+6. `short.py plan` → `short.py check` (correggi ogni nota, al massimo 3 giri) → `short.py look` (guarda il foglio
+   con Read, fotogramma per fotogramma: testo sul volto, titolo in ritardo, scene ferme) → `short.py video`.
+   Copia `DIR/motion/<nome>.mp4` come `bozza-1.mp4` (già 1080 × 1920: per il livello `prima` va bene come bozza e
+   come finale) e prendi la copertina da un fotogramma con il titolo più forte.
+7. Nella pagina e nelle note scrivi `motore: talking-short-ae`, le scene usate con il momento in cui entrano e i
+   fatti da confermare. Nel `risultato` metti `"stile_montaggio": "grafico"` e in `grafiche` i tipi di scena usati.
 
 ## 5. Lo stile: riferimenti Pinterest di motion design
 

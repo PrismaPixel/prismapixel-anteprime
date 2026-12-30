@@ -26,3 +26,9 @@ stili con font senza licenza commerciale (Brunson, Brush Script MT); tre piccole
 codice: elenco e motivi in `didascalie/MODIFICHE.md`. I font rimasti sono OFL o di pubblico dominio (licenze nelle
 cartelle `styles/*/fonts/`). Remotion (il motore) è gratuito fino a 3 persone in azienda: oltre serve la licenza.
 
+
+## talking-short-ae (stile grafico con la persona in camera)
+
+Skill di terze parti fornita da Vincenzo (29/12/2026), usata con il suo permesso. **Non sta in questo repository**:
+sta nel bucket privato `strumenti` di Supabase e l'agente la scarica con il trigger n8n `Officina · scarica strumento`.
+Qui ci sono solo il raccordo `script/motion_parlato.py` (nostro) e un esempio di piano (`motion-parlato/esempio_plan.py`).
