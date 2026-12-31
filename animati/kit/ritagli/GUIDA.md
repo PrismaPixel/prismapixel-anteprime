@@ -36,7 +36,7 @@ Schema in cima a `prepara.py`. I tempi non si scrivono mai: escono dalla voce. L
 | `porto(s,{ora,barche,primo,molo})` | ora: giorno · tramonto · notte; `molo:1560` = più acqua per i primi piani |
 | `facciata(s,{insegna,sotto,muro,legno,tenda:[c1,c2],ora,menu:[..],vetrina:(g)=>{},aperta,cx})` | qualsiasi negozio: cambia insegna, colori, vetrina |
 | `interno(s,{volta,muro,accento,scaffale,finestra:'mare'|'citta'|false,ora,lampade})` | ristorante, bottega, casa; `scaffale:false` o righe tue |
-| `tavola(s,{tovaglia,bordo,piano})` + `tavolo(g,cx,y,w)` | piano da vicino per far cadere piatti e prodotti |
+| `tavola(s,{tovaglia,bordo,piano,muro,volta,scaffale,finestra})` + `tavolo(g,cx,y,w)` | piano da vicino per far cadere piatti e prodotti; dagli **gli stessi arredi** dell'`interno` in cui si trova |
 | `telefono(s,{schermo})` + `SCHERMI.ricerca / mappa / sito` | inserti digitali |
 | `studio(s,{accento,secondo,scritta})` + `banco(g,y)` | clinica, ufficio, agenzia, negozio moderno |
 | `campagna(s,{ora,masseria})` | masserie, aziende agricole, B&B |
@@ -70,6 +70,6 @@ attaccati, palpebre dritte: anche un oggetto diventa personaggio con due occhi (
 Per ogni piano: si capisce **senza audio** cosa sta succedendo? Poi questa lista (sono errori veri già fatti):
 1. un oggetto copre un volto o il muso; 2. la freccia dell'etichetta indica altro; 3. insegna o testo tagliato dal bordo;
 4. gambe o pezzi che spuntano da dietro un mobile (usa `box` per tagliare il personaggio); 5. mano che attraversa il viso;
-6. due piani di fila con la stessa inquadratura; 7. qualcuno fermo mentre gli altri reagiscono; 8. l'azione cade prima o dopo la parola;
-9. lo stesso oggetto disegnato in due modi; 10. un piano vuoto nella metà alta.
+6. due piani di fila con la stessa inquadratura; 7. qualcuno fermo mentre gli altri reagiscono; 8. l'azione cade prima o dopo la parola, o arriva a ridosso del taglio e non si vede;
+9. lo stesso oggetto disegnato in due modi, o la stessa stanza con mobili e finestra diversi da un piano all'altro; 10. un piano vuoto nella metà alta.
 Un dettaglio piccolo si guarda grande: `node render.mjs guarda 4 0.2,0.9,1.4`.
