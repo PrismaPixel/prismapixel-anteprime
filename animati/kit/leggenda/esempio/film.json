@@ -1,0 +1,154 @@
+{
+ "titolo": "La tazza d'oro",
+ "stile": "leggenda",
+ "formato": "9x16",
+ "musica": "epica",
+ "piani": [
+  {
+   "fn": "s1",
+   "testo": [
+    "Dice la leggenda: a Kyoto, lo shogun rompe la sua tazza preferita.",
+    {
+     "v": "G",
+     "t": "Riparatela. Subito!"
+    }
+   ],
+   "suoni": [
+    [
+     "schiocco",
+     "rompe",
+     1
+    ],
+    [
+     "bicchieri",
+     "rompe",
+     1
+    ],
+    [
+     "tamburo",
+     "riparatela",
+     0.8
+    ]
+   ]
+  },
+  {
+   "fn": "s2",
+   "testo": "La manda fino in Cina. E torna così: con le graffette di ferro.",
+   "tr": "frusta-dx",
+   "suoni": [
+    [
+     "onde",
+     0,
+     0.6
+    ],
+    [
+     "vento",
+     0,
+     0.3
+    ],
+    [
+     "campanella",
+     "ferro",
+     0.7
+    ]
+   ]
+  },
+  {
+   "fn": "s3",
+   "testo": [
+    {
+     "v": "G",
+     "t": "Sembra un insetto!"
+    }
+   ],
+   "tr": "zoom"
+  },
+  {
+   "fn": "s4",
+   "testo": "Tutti i maestri di Kyoto abbassano la testa. Tranne uno.",
+   "tr": "frusta-giu",
+   "suoni": [
+    [
+     "fruscio",
+     "abbassano",
+     0.7
+    ],
+    [
+     "tamburo",
+     "tranne",
+     0.6
+    ]
+   ]
+  },
+  {
+   "fn": "s5",
+   "testo": [
+    {
+     "v": "M",
+     "t": "Io, la crepa, non la nascondo."
+    }
+   ],
+   "tr": "zoom"
+  },
+  {
+   "fn": "s6",
+   "testo": [
+    "Notte dopo notte:",
+    {
+     "v": "N",
+     "t": "lacca, pazienza, e polvere d'oro.",
+     "aria": 0.55
+    }
+   ],
+   "tr": "frusta-sx",
+   "suoni": [
+    [
+     "fruscio",
+     "lacca",
+     0.5
+    ],
+    [
+     "brillio",
+     "polvere",
+     0.9
+    ]
+   ]
+  },
+  {
+   "fn": "s7",
+   "testo": "E ogni ferita diventa un fiume di luce.",
+   "tr": "zoom",
+   "suoni": [
+    [
+     "brillio",
+     "ferita",
+     0.8
+    ],
+    [
+     "vento",
+     "fiume",
+     0.5
+    ]
+   ],
+   "coda": 0.5
+  },
+  {
+   "fn": "s8",
+   "testo": [
+    {
+     "v": "G",
+     "t": "Adesso è più bella!"
+    },
+    "Gli altri nascondevano le crepe. Lui, ci mise l'oro."
+   ],
+   "tr": "frusta-su",
+   "suoni": [
+    [
+     "brillio",
+     "oro",
+     1
+    ]
+   ]
+  }
+ ]
+}

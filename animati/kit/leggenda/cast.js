@@ -500,3 +500,4 @@ export function umbrella(pen,{view='side',r=200,mark:mk=true,light='coral',t=0,r
     g.cel(d,p.a,{w:w*1.1,sh:[[`M${-r*.2},${-H} L${-r*.01},${-H} C${-r*.05},${-H*.6} ${-r*.05},${-H*.3} ${-r*.06},0 L${-r*.3},0Z`,p.b]],fn:g=>{g.path(`M${-r*.3},${-r*.42} C${-r*.1},${-r*.36} ${r*.1},${-r*.36} ${r*.3},${-r*.42} L${r*.3},${-r*.28} C${r*.1},${-r*.22} ${-r*.1},${-r*.22} ${-r*.3},${-r*.28}Z`,p.band);if(mk)g.at(r*.02,-r*.78,g=>mark(g,r*.1,p.band),{sx:.8,sy:1.05});for(const q of[-.13,-.08,-.03,.02,.07,.13])g.ink(`M${q*r*.2},${-H} C${q*r*.8},${-H*.6} ${q*r*1.1},${-H*.3} ${q*r*1.15},${-r*.1}`,w*.45);}});
     g.cel(`M${-r*.055},${-H+r*.05} L${-r*.03},${-H-r*.08} L${r*.03},${-H-r*.08} L${r*.055},${-H+r*.05}Z`,p.cap,{w:w*.6});}
 });},{rot}));}
+export const PAL={G,M}; // tavolozze del gigante e del mercante: si cambiano (Object.assign) per vestire un altro eroe

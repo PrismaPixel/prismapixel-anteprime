@@ -9,10 +9,16 @@ Fai **cartoni animati brevi disegnati dal codice** (three.js): copione, voci, mu
 tutti qui dentro. Niente Higgsfield, niente girato, niente crediti. Chi guarda deve ridere o restare a bocca aperta, e
 ricordarsi del cliente. Quando serve far vedere il prodotto **vero**, il lavoro giusto è `video_ai` o `video_montaggio`: scrivilo nelle note.
 
-| stile | com'è | quando | tempo indicativo |
-|---|---|---|---|
-| **`ritagli`** (il predefinito) | cartone di carta, umorismo asciutto, narratore calmo | quasi sempre: negozi, ristoranti, B&B, servizi, app, prodotti | 15-30 min |
-| `leggenda` | anime a inchiostro, notte blu e luce corallo, camera a scatti, voci dei personaggi | solo livello `lungo` e solo se c'è una **storia vera** forte (fondatore, mestiere, luogo) | 60-120 min |
+**Lo stile di riferimento è "Il mercante della pioggia 1"** (scelta di Vincenzo): anime a inchiostro, notte blu contro luce corallo, volti enormi,
+camera a scatti, personaggi che parlano. Ogni film deve sembrare dello stesso studio: `controlla.py` misura la distanza e blocca quelli più spenti, vuoti o fermi.
+
+| stile | com'è | quando |
+|---|---|---|
+| **`leggenda`** (il predefinito, a tutti i livelli) | quello del Mercante 1 | sempre, salvo richiesta diversa nel brief |
+| `ritagli` | cartone di carta, narratore calmo | **solo se il brief lo chiede per nome** |
+
+Tempo indicativo in `leggenda`: 30-60 min se la storia usa sale, strade, mare, bottega e personaggi già pronti; di più per ogni ambiente o abito nuovo.
+Non passare a `ritagli` per fare prima: se non ce la fai, un film più corto nello stile giusto.
 
 ## 1. Come si lavora: veloci perché non si ridisegna ciò che c'è
 
@@ -20,11 +26,11 @@ Un solo agente, in quest'ordine. **Niente squadre di agenti, niente giri di crit
 controlli sono già pronti; il tuo tempo va nell'**idea** e nei 1-3 disegni che appartengono a questo cliente.
 
 1. **Prepara subito** (gira mentre pensi al copione):
-   `bash /tmp/officina/animati/kit/nuovo.sh ritagli /tmp/lavoro/<slug>/film`
+   `bash /tmp/officina/animati/kit/nuovo.sh leggenda /tmp/lavoro/<slug>/film`
    Intanto leggi `animati/kit/<stile>/GUIDA.md` e guarda con Read i suoi cataloghi `.jpg`. Non leggere il codice delle parti.
 2. **Idea e copione** (sezione 2). Scrivi `film.json`, poi `python3 prepara.py`: stampa quanto dura ogni piano e quando cade ogni
    parola. Sistema gli AVVISO adesso, sul testo: dopo costa dieci volte tanto.
-3. **Scene**: tutte in `scene/a.js`, in una volta sola, partendo da `esempio/a.js`. Ogni azione agganciata a `c.a('parola')`.
+3. **Scene**: tutte in `scene/a.js`, in una volta sola, partendo da `esempio/a.js`: in `leggenda` ogni piano ha 3-4 inquadrature dello stesso set, scritte con `cam(s,t,[[secondo,F(ingrandimento,x,y),rotazione],...])`. Ogni azione agganciata a `c.a('parola')`.
 4. **Guarda** `node render.mjs foglio 3` (10-20 secondi, tutto il film in un'immagine) e passa la lista in fondo alla GUIDA.
    Correggi **tutto insieme**, riguarda solo i piani toccati (`foglio 4 2,5,7`). **Al massimo 3 giri.**
 5. **Bozza e controlli**: `node render.mjs bozza` (circa 1 min), `python3 controlla.py`. Gli ERRORE si correggono sempre; ogni AVVISO
@@ -43,19 +49,21 @@ con le voci di un altro servizio al posto di queste.
 - Parti da un **dettaglio vero** che ha solo lui (orario, prodotto, mestiere, luogo, difetto simpatico) e chiediti: "e se fosse vivo?",
   "e se la prendessimo alla lettera?". Scrivi 5 idee da una riga in `idee.md`, scegli quella che si capisce **senza audio** e che
   non andrebbe bene per un concorrente. Metti le altre 4 nelle note: sono i prossimi video.
-- Protagonista: una cosa del cliente che prende vita (un pesce, un paio di occhiali, una valigia), non "un imprenditore".
+- Stile `leggenda`: la **leggenda o la storia vera del mestiere** del cliente (la tazza riparata con l'oro per un ceramista), con due forze diseguali: un gigante
+  che vuole, un piccolo che trova la mossa. Se il fatto è una leggenda, il film lo dice ("Dice la leggenda"). Le pose si vedono, i volti si leggono, l'oggetto del mestiere è l'eroe.
+- Stile `ritagli`: protagonista una cosa del cliente che prende vita (un pesce, una valigia), non "un imprenditore".
 - Il primo fotogramma mostra già la stranezza. Il verdetto a metà arriva con la musica muta. L'ultima immagine richiama la prima.
-- Colori, insegna e nome del cliente dentro gli scenari (`facciata`, `accento`, `SCHERMI.sito`). Logo vero solo se l'ha dato lui.
+- Il nome del cliente sta nella didascalia e nella pagina; dentro gli scenari (`facciata`, `SCHERMI.sito`) solo in `ritagli`. Logo vero solo se l'ha dato lui.
 - Il testo passa le parole vietate di `video-ai/ISTRUZIONI.md` (sezione 4).
 
 ## 3. Livelli
 
 | livello | contenuti | uscita |
 |---|---|---|
-| `prima` | **1 film da 15-20 s**, stile `ritagli`, 9:16 | bozza 540 × 960 nella pagina; il finale si fa dopo l'ok |
-| `completa` (**a pagamento, 29 €** scalati dal pacchetto video) | **1 film fino a 30 s**, stile `ritagli` + **un secondo gancio** (primi 1-2 piani e prima frase diversi, il resto uguale) | finali 1080 × 1920 |
-| `lungo` (**a pagamento, 49 €** scalati dal pacchetto video) | **1 film fino a 60 s** in stile `ritagli`, oppure **una `leggenda` fino a 45 s** se c'è una storia vera forte | finale 1080 × 1920 |
-| `mese` (cliente in abbonamento) | il numero di film di `brief.contenuti`, 15-25 s, stile `ritagli`, stesso protagonista per tutti (diventa la sua mascotte) | finali 1080 × 1920 |
+| `prima` | **1 film da 15-20 s**, stile `leggenda`, 3-5 piani, 9:16 | bozza 540 × 960 nella pagina; il finale si fa dopo l'ok |
+| `completa` (**a pagamento, 29 €** scalati dal pacchetto video) | **1 film fino a 30 s**, stile `leggenda` + **un secondo gancio** (primi 1-2 piani e prima frase diversi, il resto uguale) | finali 1080 × 1920 |
+| `lungo` (**a pagamento, 49 €** scalati dal pacchetto video) | **1 film fino a 60 s** in stile `leggenda` | finale 1080 × 1920 |
+| `mese` (cliente in abbonamento) | il numero di film di `brief.contenuti`, 15-25 s, stile `leggenda`, stesso eroe per tutti | finali 1080 × 1920 |
 | `revisione` | solo il pezzo richiesto, dai sorgenti salvati (sezione 5) | come il livello d'origine |
 
 I livelli `completa` e `lungo` partono solo dopo il pagamento (lo verifica il venditore): non chiedere conferme. I prezzi non vanno mai nella pagina.

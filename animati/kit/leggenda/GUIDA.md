@@ -1,8 +1,15 @@
 # Stile LEGGENDA · guida unica
 
-Anime a inchiostro, notte blu contro luce corallo, camera a scatti, voci dei personaggi. Guarda `catalogo-scene.jpg`: sono i due capitoli del
-"Mercante della pioggia" (PrismaPixel), già disegnati in `parti/`. È lo stile di maggior effetto e il **più lento**: ogni storia ambientata altrove
-chiede scenari e abiti nuovi. Si usa per il livello `lungo`, quando il cliente ha una storia vera da raccontare.
+Anime a inchiostro, notte blu contro luce corallo, camera a scatti, voci dei personaggi. **È lo stile predefinito**; il metro è "Il mercante della pioggia 1".
+Guarda `catalogo-scene.jpg` (Mercante, due capitoli) e `catalogo-tazza.jpg` ("La tazza d'oro", rifatta con il kit): `esempio/` ne contiene copione e scene, parti da lì.
+
+## 0. Pronto all'uso: `parti/cap3-tazza.js`
+- Scenari interi, una riga l'uno: `sala(s)` castello con paraventi d'oro · `bottega(s)` laboratorio di notte con scaffali e luna · `mare(s)` con `giunca` (chiama `muovi(t)` in `upd`) · `valle(s)` monti, villaggio, fiume d'oro.
+- `colosso(s,{x,y,S,flip},t=>posa,t=>vicino)`: il gigante con la testa nitida nei primi piani. `platea(s,[[x,misura,seed]])` teste scure in primo piano. `oroAria(s)` pulviscolo.
+- `scaffali`, `vaso`, `paraventi`, `ombra`, `graffa`, `tazza(g,{crepe,oro,lacca,graffe,cocci})`, `vena(g,punti,w)` (filo d'oro su qualsiasi linea).
+- Altro eroe: `Object.assign(C.PAL.M.coral,{robe,rsh,trim,...})` e lo stesso su `.blue` cambiano gli abiti del mercante (vedi `vestiArtigiano`); `C.PAL.G` quelli del gigante.
+- Regia del piano, da copiare: `F(m,x,y)` inquadra il punto (x,y) del set ingrandito m volte; `cam(s,t,[[0,F(2.3,..)],[.6,F(2.6,..)],[1.1,F(6,..)]])`. **Tra due scatti servono due chiavi vicine** (arrivo e lenta scivolata), altrimenti la camera attraversa il vuoto.
+- Gli oggetti ripresi da vicino hanno `res` pari all'ingrandimento massimo e un riquadro stretto.
 
 ## 1. La storia
 - **Una storia vera** legata al tema (fondatori, mestiere, luogo): due forze diseguali, un'umiliazione, una mossa furba, un'immagine che dice tutto.

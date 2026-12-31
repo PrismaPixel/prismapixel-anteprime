@@ -21,6 +21,15 @@ for i,s in enumerate(sh):
     y0,y1=(int(h*.13),int(h*.70));attivo=np.abs(np.diff(v[a:b],axis=0)).mean((0,3))
     if attivo[y0:y1].mean()<attivo.mean()*.55:avv.append(f'piano {n}: il movimento e\' quasi tutto fuori dalla zona utile')
     if i and np.abs(v[a+2]-v[a-1]).mean()<9 and (s.get('tr')or{}).get('type')!='dissolve':avv.append(f'piani {n-1}-{n}: inquadrature quasi uguali, il taglio non si vede')
+# stile leggenda: distanza misurata dal riferimento "Il mercante della pioggia 1" (saturazione .49, movimento 12.6, scatti .54, contrasto 46, terzi 8.6/14.2/11.2)
+if not rit and h>w:
+    mx=v.max(3);sat=float(((mx-v.min(3))/np.maximum(mx,1)).mean());ter=[float(np.abs(np.diff(lum[:,p:q],axis=2)).mean()) for p,q in((0,53),(53,107),(107,160))];sca=float((d>7).mean());con=float(lum.std((1,2)).mean())
+    print(f"confronto col Mercante 1: saturazione {sat:.2f}/.49 · movimento {d.mean():.1f}/12.6 · scatti {sca:.2f}/.54 · contrasto {con:.0f}/46 · dettaglio alto-centro-basso {'-'.join(f'{q:.1f}' for q in ter)}/8.6-14.2-11.2")
+    if sat<.40:err.append(f'colori spenti (saturazione {sat:.2f}, minimo .40): piu\' blu notte e corallo, niente grigi')
+    if d.mean()<8 or sca<.35:err.append(f'camera troppo ferma (movimento {d.mean():.1f}, minimo 8; scatti {sca:.2f}, minimo .35): 3-4 inquadrature per piano, con scatto vero')
+    if con<38:err.append(f'immagine piatta (contrasto {con:.0f}, minimo 38): luce divisa netta, primo piano scuro')
+    for nome,q,m in zip(('alto','centro','basso'),ter,(5.5,10,7)):
+        if q<m:err.append(f'terzo in {nome} troppo vuoto ({q:.1f}, minimo {m}): aggiungi arredi, onde, assi, teste in primo piano')
 # camera uguale due volte di fila
 cod={};mosse=[]
 for s in sh:
