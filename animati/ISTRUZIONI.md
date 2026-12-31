@@ -69,10 +69,12 @@ Se la preparazione fallisce (npm, GitHub o pip rifiutati dalla rete): esito `err
    **Con `tier: free` niente voci del connettore nei lavori per clienti: quel piano non dà la licenza commerciale.** In quel caso, o se il connettore manca:
    `python3 voci.py servizio higgsfield` (una richiesta sola, circa 3 crediti, `generate_audio` e `jobs_wait`).
 3. Con ElevenLabs: `creative_create_flow` una volta, poi `creative_generate_speech` con i `params` e quel `flow_id`, **una richiesta alla volta**, aspettando la fine con
-   `creative_get_flow_run_status`. Un film da 20-30 s costa circa 600-800 crediti ElevenLabs. Mai ripetere una chiamata già partita: si paga di nuovo.
+   `creative_get_flow_run_status`. Un film da 20-30 s costa circa 300-700 crediti ElevenLabs (su 40.000 al mese del piano Starter). Mai ripetere una chiamata già partita: si paga di nuovo.
 4. `python3 voci.py prendi <personaggio> <url>`: taglia le battute, trova i tempi delle parole e controlla che si capiscano. Se ne segnala qualcuna:
    `python3 voci.py rifai 3,5` (con `altra` in fondo se è sbagliata la voce). **Al massimo 2 riprese.** File non scaricabile: passa a `servizio higgsfield` e scrivilo nelle note.
 5. `python3 prepara.py`: tempi, labiale e sottotitoli seguono le voci vere.
+- Suoni agganciati alle **parole**, mai a un secondo fisso: con le voci vere i tempi cambiano.
+- Il grande è già abbassato del 14% da `voci.py`; per lui `booming` funziona meglio di `shouting`, che rende la voce acuta.
 - La recitazione si dirige con `"tono"` sulla battuta (tag di Eleven v4, inglese semplice: `"softly, amused"`, `"deep voice, shouting"`). Una battuta importante ha sempre il suo tono.
 - **Mai imitare la voce di una persona reale o di un doppiatore; mai voci clonate** senza il permesso scritto nel brief.
 - **Rifiutano entrambi** (limite, piano, crediti): non insistere. Vai avanti con le voci di prova (Kokoro) che `prepara.py` mette da sola.

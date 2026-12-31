@@ -1,7 +1,5 @@
 {
  "titolo": "Oggi",
- "settore": "ristorante",
- "cliente": "Osteria del Porto Vecchio",
  "stile": "leggenda",
  "formato": "9x16",
  "musica": "epica",
@@ -15,18 +13,18 @@
      "t": "Voglio il pesce spada!",
      "velocita": 0.88,
      "aria": 0.42,
-     "tono": "deep voice, shouting, arrogant"
+     "tono": "deep voice, booming, arrogant"
     }
    ],
    "suoni": [
     [
      "tonfo",
-     2.45,
+     3.58,
      0.8
     ],
     [
      "bicchieri",
-     2.45,
+     3.58,
      0.4
     ]
    ]
@@ -105,7 +103,7 @@
      "v": "G",
      "t": "Che cos'è?",
      "aria": 0.7,
-     "tono": "deep voice, whispers, amazed"
+     "tono": "deep voice, softly, amazed"
     },
     {
      "v": "D",
@@ -138,12 +136,14 @@
    ]
   }
  ],
+ "settore": "ristorante",
+ "cliente": "Osteria del Porto Vecchio",
  "voci": {
   "N": {
    "el": "Davide"
   },
   "G": {
-   "el": "Nenneri"
+   "el": "Perseo"
   },
   "D": {
    "el": "Giulia"

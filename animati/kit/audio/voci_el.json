@@ -7,7 +7,8 @@
     "nome": "Davide - Ironic Italian Storyteller",
     "s": "M",
     "com": "caldo, ironico",
-    "provata": false
+    "provata": true,
+    "hz": 119
    },
    "Marco": {
     "id": "peuQAxaNqyhXMFdoSErv",
@@ -63,21 +64,24 @@
     "nome": "Perseo - Deep, Engaging, Natural",
     "s": "M",
     "com": "profondo, sicuro",
-    "provata": false
+    "provata": true,
+    "hz": 212
    },
    "Roberto": {
     "id": "QNOc7tJnuv44WNiU8qEx",
     "nome": "Roberto - Deep & Natural Italian Voice",
     "s": "M",
     "com": "profondo, ricco",
-    "provata": false
+    "provata": true,
+    "hz": 208
    },
    "Nenneri": {
     "id": "EUB39iBkSWvtMTIGWmNE",
     "nome": "Nenneri - Dynamic Narrator & Character",
     "s": "M",
     "com": "teatrale, grande escursione",
-    "provata": false
+    "provata": true,
+    "hz": 256
    },
    "Alessandro": {
     "id": "CwcWI0kjW6h9b9BNlLT3",
@@ -119,7 +123,8 @@
     "nome": "Giulia - Calda e Narrativa",
     "s": "D",
     "com": "calda, medio bassa",
-    "provata": false
+    "provata": true,
+    "hz": 184
    },
    "GiuliaViva": {
     "id": "uC9VI5XrTxXRNlCzGSKR",
@@ -384,9 +389,9 @@
      "ElenaV"
     ],
     "G": [
-     "Nenneri",
      "Roberto",
-     "Perseo"
+     "Perseo",
+     "Gianluigi"
     ],
     "M": [
      "Alessandro",
@@ -412,8 +417,8 @@
     ],
     "G": [
      "Perseo",
-     "Nenneri",
-     "Gianluigi"
+     "Gianluigi",
+     "Roberto"
     ],
     "M": [
      "Alex",
@@ -438,9 +443,10 @@
      "Marco"
     ],
     "G": [
-     "Nenneri",
      "Roberto",
-     "Saul"
+     "Saul",
+     "Perseo",
+     "Gianluigi"
     ],
     "M": [
      "Giuseppe",
@@ -575,7 +581,7 @@
     "G": [
      "Roberto",
      "Perseo",
-     "Nenneri"
+     "Gianluigi"
     ],
     "M": [
      "Lodovico",
@@ -601,8 +607,8 @@
     ],
     "G": [
      "Roberto",
-     "Nenneri",
-     "Perseo"
+     "Perseo",
+     "Gianluigi"
     ],
     "M": [
      "Giuseppe",

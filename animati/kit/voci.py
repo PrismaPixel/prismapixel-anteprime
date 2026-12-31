@@ -5,7 +5,7 @@
   python3 voci.py rifai 3,5 [altra]        nuove richieste solo per le battute 3 e 5 ('altra' = cambia anche la voce di quei personaggi); poi di nuovo 'prendi'
   python3 voci.py stato                    tabella: battuta, voce, registrata o di prova
   python3 voci.py servizio higgsfield      passa alla riserva (una richiesta sola, 'prendi TUTTI') o torna con 'servizio elevenlabs'
-film.json: "settore":"ristorante", "cliente":"Osteria del Porto Vecchio" decidono le voci; per fissarle: "voci":{"G":{"el":"Nenneri","tono":"deep voice, angry"}}.
+film.json: "settore":"ristorante", "cliente":"Osteria del Porto Vecchio" decidono le voci; per fissarle: "voci":{"G":{"el":"Perseo","tono":"deep voice, angry"}}. Il grande viene abbassato del 14% ("grave":1.14; 1 = voce originale).
 Una battuta puo' avere il suo tono: {"v":"D","t":"Oggi.","tono":"softly, amused"} (tag di Eleven v4: parole inglesi semplici)."""
 import json,sys,os,subprocess,numpy as np,soundfile as sf
 R=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,R+'/audio');import voce
@@ -79,9 +79,12 @@ def prendi(F,K,chi,f):
         if not len(n):male.append(k+1);print(f'ERRORE battuta {k+1}: vuota');continue
         x=x[max(0,n[0]-600):n[-1]+5200];z=min(240,len(x)//4);x[:z]*=np.linspace(0,1,z);z=min(2400,len(x)//4);x[-z:]*=np.linspace(1,0,z)
         from scipy.signal import resample_poly
+        g=float((F.get('voci',{}).get(v) or {}).get('grave',1.14 if v=='G' else 1.)) if isinstance(F.get('voci',{}).get(v) or {},dict) else 1.   # il grande ha piu' corpo: tutto piu' basso e un filo piu' lento
+        if g!=1:x=resample_poly(x,round(g*100),100)
         y16=resample_poly(x,1,3).astype(np.float32);P,q,H=voce.allinea(t,resample_poly(x,1,2).astype(np.float32),y16,F.get('lingua','it'));hz=altezza(y16);no=''
         if q<.8:no=f'si capisce al {q:.0%}: sentito "{" ".join(w for w,_ in H)}"'
         elif hz and v=='D' and hz<150:no=f'voce da uomo ({hz:.0f} Hz) su un personaggio donna'
+        elif hz and v=='G' and hz>240:no=f'troppo acuta per il personaggio grande ({hz:.0f} Hz): togli shouting o usa altra'
         elif hz and v=='M' and hz>205:no=f'voce da donna ({hz:.0f} Hz) su un personaggio uomo'
         if no:male.append(k+1)
         g=f"{EL}/{voce.chiave(t,K[v]['el'],tono or K[v]['tono'])}";sf.write(g+'.wav',x,48000,subtype='PCM_16');json.dump({'v':v,'voce':K[v]['el'],'testo':t,'hz':hz and round(hz),'capito':round(q,2),'parole':P},open(g+'.json','w'),ensure_ascii=False)
