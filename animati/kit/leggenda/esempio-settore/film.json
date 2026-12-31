@@ -1,0 +1,124 @@
+{
+ "titolo": "Oggi",
+ "stile": "leggenda",
+ "formato": "9x16",
+ "musica": "epica",
+ "piani": [
+  {
+   "fn": "s1",
+   "testo": [
+    "Quest'uomo ha sempre avuto tutto. Subito.",
+    {
+     "v": "G",
+     "t": "Voglio il pesce spada!",
+     "velocita": 0.88,
+     "aria": 0.42
+    }
+   ],
+   "suoni": [
+    [
+     "tonfo",
+     2.45,
+     0.8
+    ],
+    [
+     "bicchieri",
+     2.45,
+     0.4
+    ]
+   ]
+  },
+  {
+   "fn": "s2",
+   "testo": [
+    "Ma all'Osteria del Porto Vecchio, il menu è una parola sola.",
+    {
+     "v": "D",
+     "t": "Oggi."
+    }
+   ],
+   "tr": "frusta-dx",
+   "suoni": []
+  },
+  {
+   "fn": "s3",
+   "testo": [
+    {
+     "v": "G",
+     "t": "Pago il triplo!"
+    }
+   ],
+   "tr": "zoom",
+   "suoni": [
+    [
+     "carta",
+     "triplo",
+     0.5
+    ]
+   ]
+  },
+  {
+   "fn": "s4",
+   "testo": [
+    {
+     "v": "D",
+     "t": "Il mare non prende ordini."
+    }
+   ],
+   "tr": "zoom"
+  },
+  {
+   "fn": "s5",
+   "testo": "E quella notte, il mare aveva scelto una triglia.",
+   "tr": "frusta-giu",
+   "suoni": [
+    [
+     "onde",
+     0,
+     0.7
+    ],
+    [
+     "spruzzo",
+     "triglia",
+     1
+    ]
+   ]
+  },
+  {
+   "fn": "s6",
+   "testo": [
+    "Un morso.",
+    {
+     "v": "G",
+     "t": "Che cos'è?",
+     "aria": 0.7
+    },
+    {
+     "v": "D",
+     "t": "È oggi.",
+     "aria": 0.4
+    }
+   ],
+   "tr": "zoom",
+   "suoni": [
+    [
+     "padella",
+     0,
+     0.12
+    ]
+   ]
+  },
+  {
+   "fn": "s7",
+   "testo": "Gli altri hanno il menu. Lei, ha il mare.",
+   "tr": "frusta-su",
+   "suoni": [
+    [
+     "onde",
+     0.2,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

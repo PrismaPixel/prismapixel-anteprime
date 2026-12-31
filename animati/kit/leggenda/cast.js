@@ -137,7 +137,7 @@ function giantFaceIn(S,P,e,j,view){const{g,p,m,lw}=S,q=d=>g.P(mp(d,m)),big=S.det
   g.path(q(`M-70,${146+j*.8} C-40,${158+j} 40,${158+j} 70,${146+j*.8} C40,${172+j} -40,${172+j} -70,${146+j*.8}Z`),p.sh);
   fringe(S,HR);
   // stubble: radial dashes round the mouth
-  if(S.det>0){const A=[],B=[],r=rng(9),cy=100+j*.35;for(let a=-.38;a<PI+.4;a+=big?.05:.09){for(let R=76+(r()*11);R<240;R+=(big?9.5:18)+r()*7){const jj=j*.7*Math.max(0,sin(a)),aa=a+(r()-.5)*.035,x=cos(aa)*R*.98,y=cy+sin(aa)*R*.86+jj;const z=r(),lk=r(),tl=r();if(z<.09)continue;if(Math.abs(x)<30&&y<150+j)continue;if(y<30+tl*16)continue;const l=(big?2.4+lk*lk*8.5:6+lk*5),u=a+(tl-.5)*.75;(z<.55?A:B).push([...m(x,y),...m(x+cos(u)*l,y+sin(u)*l)]);}}const c=S.k==='coral'?'#7a2f4a':'#40234f';dash(g,A,big?1.6:2.5*Math.min(lw,1.5),c);dash(g,B,big?2.5:2.5*Math.min(lw,1.5),c);}
+  if(S.det>0&&P.rasato!==true){const A=[],B=[],r=rng(9),cy=100+j*.35;for(let a=-.38;a<PI+.4;a+=big?.05:.09){for(let R=76+(r()*11);R<240;R+=(big?9.5:18)+r()*7){const jj=j*.7*Math.max(0,sin(a)),aa=a+(r()-.5)*.035,x=cos(aa)*R*.98,y=cy+sin(aa)*R*.86+jj;const z=r(),lk=r(),tl=r();if(z<.09)continue;if(Math.abs(x)<30&&y<150+j)continue;if(y<30+tl*16)continue;const l=(big?2.4+lk*lk*8.5:6+lk*5),u=a+(tl-.5)*.75;(z<.55?A:B).push([...m(x,y),...m(x+cos(u)*l,y+sin(u)*l)]);}}const c=S.k==='coral'?'#7a2f4a':'#40234f';dash(g,A,big?1.6:2.5*Math.min(lw,1.5),c);dash(g,B,big?2.5:2.5*Math.min(lw,1.5),c);}
   // cheek folds
   const fx=Math.max(74+e.ch*9,e.mo>.05?GC.mouth.w*e.mw*(1-e.mo*.12)+20:0);
   g.ink(q(`M-40,58 C-66,68 ${-fx-4},${92-e.ch*4} ${-fx},${124+j*.5}`),3.4*lw);g.ink(q(`M42,58 C68,68 ${fx+6},${92-e.ch*4} ${fx+2},${124+j*.5}`),3.4*lw);
@@ -154,7 +154,7 @@ function giantFaceIn(S,P,e,j,view){const{g,p,m,lw}=S,q=d=>g.P(mp(d,m)),big=S.det
   if(view==='3q'){/* far brow is foreshortened by the cylinder */}
   mouth(S,GC,e,P);
   // moustache: thin, drooping, made of hair strokes
-  const mo=Math.max(0,e.mo)*10,mc=e.mc*.5;for(const s of[-1,1]){const w=GC.mouth.w*e.mw,u=d=>q(s<0?flip(d):d);const ye=170+j*.5-mc*1.6+(e.mo>.5?4:0);g.path(u(`M7,${84-mo*.6} C26,${76-mo*.6} ${w*.8},${84-mo-mc*.4} ${w+14},${102-mo*.3-mc} C${w+30},${122-mc} ${w+32},${140-mc} ${w+30},${ye} C${w+22},${142-mc} ${w+14},${122-mc} ${w-2},${110-mo*.3-mc} C${w*.6},${98-mo} 28,${95-mo*.6} 9,${95-mo*.6}Z`),K);
+  const mo=Math.max(0,e.mo)*10,mc=e.mc*.5;if(P.baffi!==false)for(const s of[-1,1]){const w=GC.mouth.w*e.mw,u=d=>q(s<0?flip(d):d);const ye=170+j*.5-mc*1.6+(e.mo>.5?4:0);g.path(u(`M7,${84-mo*.6} C26,${76-mo*.6} ${w*.8},${84-mo-mc*.4} ${w+14},${102-mo*.3-mc} C${w+30},${122-mc} ${w+32},${140-mc} ${w+30},${ye} C${w+22},${142-mc} ${w+14},${122-mc} ${w-2},${110-mo*.3-mc} C${w*.6},${98-mo} 28,${95-mo*.6} 9,${95-mo*.6}Z`),K);
     if(big){const r=rng(s>0?41:42),A=[7,89-mo*.6],B=[w*.72,84-mo-mc*.4],C1=[w+16,108-mo*.3-mc],bz=t=>{const v=1-t;return[v*v*A[0]+2*v*t*B[0]+t*t*C1[0],v*v*A[1]+2*v*t*B[1]+t*t*C1[1]];};const st=(a,b,wd,c)=>{const X=m(s*a[0],a[1]),Y=m(s*b[0],b[1]);g.taper(X,[(X[0]+Y[0])/2+s,(X[1]+Y[1])/2-1],Y,.5,wd*1.5,.3,c);};
       for(let i=0;i<30;i++){const t=(i+r()*.8)/30,a=bz(t),l=9+r()*9,an=lerp(1.5,.55,t)+(r()-.5)*.35;st([a[0]-cos(an)*l*.55,a[1]-sin(an)*l*.62-2],[a[0]+cos(an)*l*.9,a[1]+sin(an)*l*.95+2],2.4+r()*1.8,K);} // slanted hairs breaking both edges
       for(let i=0;i<11;i++){const t=.04+r()*.9,a=bz(t),an=lerp(1.5,.6,t);st([a[0]-1,a[1]+6+r()*3],[a[0]-cos(an)*8,a[1]-sin(an)*(4+r()*5)],1.1+r()*.9,i%2?p.sk:p.sh);}
@@ -176,7 +176,7 @@ function giantKnot(S,P,x,y,view){const{g,p,lw}=S,wet=P.wet;const sw=sin((P.t||0)
 const wavy=(pts)=>pts; // reserved
 const bf1=fn=>{const o=BF;BF=1;try{return fn();}finally{BF=o;}};
 function giantHeadPass(g,P,k,sd,lit){bf1(()=>closeUp(g,P.close?9:px(g),false,()=>giantHeadPass0(g,P,k,sd,lit)));}
-function giantHeadPass0(g,P,k,sd,lit){const view=P.view||'3q',p=G[k],e=expr(P,GC),lw=lwOf(g),x=px(g),det=x>.55?2:x>.22?1:0,j=clamp(e.mo,0,1.25)*60;const S={g,p,k,lw,det,P,yaw:0,m:null,sd,lit,split:P.light==='split'||P.light==='splitL'};const nk=P.neck!==false;
+function giantHeadPass0(g,P,k,sd,lit){const view=P.view||'3q',p=(P.tav||G)[k],e=expr(P,GC),lw=lwOf(g),x=px(g),det=x>.55?2:x>.22?1:0,j=clamp(e.mo,0,1.25)*60;const S={g,p,k,lw,det,P,yaw:0,m:null,sd,lit,split:P.light==='split'||P.light==='splitL'};const nk=P.neck!==false;
   const earF=(cx,s,r=1)=>g.at(cx,4,g=>{const E='M-14,-40 C2,-56 30,-48 30,-20 C31,2 22,16 20,34 C16,54 -4,54 -10,36';g.cel(E+'Z',p.sk,{ink:false,sh:[['M-4,-28 C10,-38 20,-28 18,-12 C16,4 8,8 6,26 L-6,28 L-2,-10Z',p.sh]]});heavy(g,E,5.4*lw);if(det>0){g.ink('M-6,-30 C12,-42 24,-26 18,-8 C16,2 8,6 8,18',2.8*lw);g.ink('M-4,-14 C6,-18 10,-8 4,0 C0,6 2,12 -2,16',2.6*lw);}},{sx:s*r,sy:1});
   if(nk)giantNeck(S,P,view,j);
   if(view==='front'){S.yaw=(P.turn||0);S.m=bend(S.yaw,190);const m0=S.m;
@@ -186,7 +186,7 @@ function giantHeadPass0(g,P,k,sd,lit){const view=P.view||'3q',p=G[k],e=expr(P,GC
     const f=`M0,-206 C62,-206 112,-178 124,-112 C130,-76 128,-40 134,-6 C150,26 166,66 164,${106+c*.4} C162,${150+c*.8} 126,${188+c} 76,${202+c} C48,${210+c} -48,${210+c} -76,${202+c} C-126,${188+c} -162,${150+c*.8} -164,${106+c*.4} C-166,66 -150,26 -134,-6 C-128,-40 -130,-76 -124,-112 C-112,-178 -62,-206 0,-206Z`;
     cel2(g,f,p.sk,{w:7*lw,sh:[['M-70,-210 C-60,-176 -40,-160 0,-160 C40,-160 60,-176 70,-210Z',p.pate],[sd>0?`M-170,-40 L-122,-60 C-112,10 -132,60 -128,110 C-120,170 -90,190 -60,230 L-180,230Z`:`M170,-40 L122,-60 C112,10 132,60 128,110 C120,170 90,190 60,230 L180,230Z`,p.sh]],fn:()=>giantFaceIn(S,P,e,j,view)});
     for(const s of[-1,1])g.at(0,0,g=>{const h='M40,-204 C92,-204 134,-172 146,-116 C152,-84 150,-52 146,-34 L142,-10 L136,-22 L134,16 L126,-6 L122,-40 C118,-62 116,-72 106,-84 L108,-96 L94,-122 L92,-134 C80,-160 58,-172 40,-180Z';g.path(h,p.hair,K,3*lw);if(det>0){cluster(S,104,-158,.95,5,36,8,p.hl,2.8,5);cluster(S,133,-92,1.35,3,30,7,p.hl,2.6,3);g.specks(h,[40,-204,150,10],{n:40,seed:s+4,size:1.5});const L=[];for(let i=0;i<8;i++)L.push([96+i*3,-128+i*13,88+i*3-h1(i*3.7)*5,-120+i*13+h1(i*1.9)*3]);dash(g,L,LN.on?1.7:2.6,K);}},{sx:s,sy:1});
-    giantKnot(S,P,0,-216,'front');}
+    (P.testa||giantKnot)(S,P,0,-216,'front',e);}
   else if(view==='3q'){S.yaw=.5+(P.turn||0);S.m=bend(S.yaw,176,-34);const c=j;
     g.cel(`M-120,110 C-140,${200+c*.7} -80,${250+c} 30,${246+c} C90,${242+c} 120,${220+c} 118,${180+c}Z`,p.sh,{w:5*lw});g.path(`M-120,110 C-110,${190+c} -50,${226+c} 40,${226+c} C90,${222+c} 112,${206+c} 116,${180+c} L100,100Z`,K);
     const f=`M-20,-204 C56,-206 112,-184 126,-126 C132,-104 128,-88 132,-72 C138,-60 130,-44 126,-34 C126,-20 138,2 140,24 C142,50 134,66 132,84 C136,110 134,${128+c*.6} 132,${148+c} C130,${184+c} 104,${206+c} 66,${208+c} C10,${212+c} -50,${196+c*.9} -92,${152+c*.6} C-118,${122+c*.3} -124,80 -118,40 L-120,-100 C-110,-170 -80,-200 -20,-204Z`;
@@ -194,11 +194,11 @@ function giantHeadPass0(g,P,k,sd,lit){const view=P.view||'3q',p=G[k],e=expr(P,GC
     if(det>0)g.ink(`M-86,30 C-84,70 -86,100 -66,132`,3*lw);
     const h='M-10,-206 C-70,-214 -136,-180 -152,-110 C-164,-60 -158,0 -140,40 C-130,60 -120,72 -110,76 L-112,50 L-102,58 C-104,30 -92,12 -84,6 L-80,-24 L-72,-12 C-74,-40 -66,-56 -52,-62 L-54,-74 L-38,-92 L-38,-104 C-30,-130 -16,-150 -2,-160 L-14,-172 C-4,-184 0,-196 -10,-206Z';g.path(h,p.hair,K,3.4*lw);
     if(det>0){cluster(S,-60,-160,-.75,5,46,10,p.hl,3,-6);cluster(S,-124,-84,-1.25,4,42,9,p.hl,3,-6);cluster(S,-128,-6,-1.7,3,30,8,p.hl,2.6,-3);g.specks(h,[-160,-210,0,70],{n:70,size:1.6});}
-    g.at(0,0,g=>earF(-88,-1,1.0));giantKnot(S,P,-24,-214,'3q');}
+    g.at(0,0,g=>earF(-88,-1,1.0));(P.testa||giantKnot)(S,P,-24,-214,'3q',e);}
   else if(view==='side'){giantSide(S,P,e,j,earF);}
   else{ // back
     earF(136,1);earF(-136,-1);g.cel('M-128,-60 C-140,40 -168,90 -150,170 C-120,226 120,226 150,170 C168,90 140,40 128,-60Z',p.sk,{w:6*lw,sh:[['M-180,90 C-80,150 60,150 180,60 L180,240 L-180,240Z',p.sh]],lines:['M-110,140 C-60,168 60,168 110,140','M-116,176 C-60,202 60,202 116,176']});
-    const h='M0,-210 C84,-210 142,-166 148,-90 C152,-30 150,20 138,60 C126,80 120,86 112,104 L104,84 L92,112 L80,90 L62,116 L46,94 L24,118 L6,96 L-14,118 L-32,94 L-52,116 L-68,92 L-86,112 L-98,86 L-112,102 C-120,84 -130,76 -138,60 C-150,20 -152,-30 -148,-90 C-142,-166 -84,-210 0,-210Z';g.path(h,p.hair,K,4*lw);if(det>0){cluster(S,-62,-110,-1.2,6,60,11,p.hl,3,8);cluster(S,66,-104,-1.95,5,60,11,p.hl,3,-8);cluster(S,-6,30,-1.57,5,56,14,p.hl,3,0);g.specks(h,[-150,-210,150,110],{n:110,size:1.6});}giantKnot(S,P,0,-206,'back');}
+    const h='M0,-210 C84,-210 142,-166 148,-90 C152,-30 150,20 138,60 C126,80 120,86 112,104 L104,84 L92,112 L80,90 L62,116 L46,94 L24,118 L6,96 L-14,118 L-32,94 L-52,116 L-68,92 L-86,112 L-98,86 L-112,102 C-120,84 -130,76 -138,60 C-150,20 -152,-30 -148,-90 C-142,-166 -84,-210 0,-210Z';g.path(h,p.hair,K,4*lw);if(det>0){cluster(S,-62,-110,-1.2,6,60,11,p.hl,3,8);cluster(S,66,-104,-1.95,5,60,11,p.hl,3,-8);cluster(S,-6,30,-1.57,5,56,14,p.hl,3,0);g.specks(h,[-150,-210,150,110],{n:110,size:1.6});}(P.testa||giantKnot)(S,P,0,-206,'back',e);}
   if(P.wet&&view!=='back'&&det>0)for(const[a,b]of[[-60,-120],[50,-90],[-90,40],[84,70],[10,30],[-40,150]])drop(g,...S.m?S.m(a,b+((P.t||0)*40+a*3)%26):[a,b],7,p);
 }
 function giantSide(S,P,e,j,earF){const{g,p,lw,det}=S,c=j,big=det>1;
@@ -218,7 +218,7 @@ function giantSide(S,P,e,j,earF){const{g,p,lw,det}=S,c=j,big=det>1;
   if(e.mo<=.05){g.path('M132,98 C120,96 106,100 98,110 C108,120 124,130 128,126Z',p.lip);g.ink(`M133,106 C118,${108} 104,${110-e.mc*.2} ${80-e.mw*6},${114-e.mc*.8}`,5*lw);}
   g.path(`M124,82 C100,84 84,96 76,120 C70,136 70,152 72,${170+c*.4} C78,150 84,134 92,118 C102,104 116,98 130,96Z`,K);
   const h='M-10,-206 C-90,-216 -150,-170 -160,-96 C-166,-40 -158,20 -140,64 L-128,96 L-122,72 L-112,98 L-104,70 L-92,84 C-88,50 -86,30 -72,8 L-60,30 L-52,-10 L-44,14 L-36,-30 C-34,-50 -24,-66 -8,-76 L-10,-90 L6,-104 C10,-130 16,-150 26,-162 L10,-172 C12,-186 4,-200 -10,-206Z';g.path(h,p.hair,K,3.4*lw);if(det>0){cluster(S,-50,-160,-.75,5,46,10,p.hl,3,-6);cluster(S,-120,-88,-1.2,4,42,9,p.hl,3,-6);cluster(S,-128,0,-1.7,3,32,8,p.hl,2.6,-3);g.specks(h,[-160,-210,20,90],{n:80,size:1.6});}
-  g.at(0,0,g=>earF(-34,-1,1));giantKnot(S,P,-34,-212,'3q');S.m=(x,y)=>[x*.6+50,y];}
+  g.at(0,0,g=>earF(-34,-1,1));(P.testa||giantKnot)(S,P,-34,-212,'3q',e);S.m=(x,y)=>[x*.6+50,y];}
 function giantNeck(S,P,view,j){const{g,p,lw,det}=S,b=view==='back';const d=view==='side'?'M-110,60 C-120,160 -150,230 -210,300 L150,320 C110,260 96,220 100,160Z':view==='3q'?'M-128,60 C-134,170 -170,240 -240,300 L10,560 L210,310 C150,270 128,230 126,150Z':'M-146,90 C-148,190 -180,250 -250,300 L0,560 L250,300 C180,250 148,190 146,90Z';
   g.cel(d,p.sh,{w:5.5*lw,lines:b?[]:[['M-70,250 C-50,290 -30,330 -16,372',3.4*lw],['M74,246 C56,290 34,330 20,372',3.4*lw],['M-118,200 C-122,230 -132,250 -150,270',3*lw]]});if(!b&&det>0)g.path('M8,300 L26,286 L22,300 L6,314Z',K);}
 const HR=[[190,-120],[90,-62],[-60,40],[-190,150],[-420,300],[-420,900],[900,900],[900,-500],[190,-500]]; // split region for heads: hard diagonal (H3)
@@ -501,3 +501,5 @@ export function umbrella(pen,{view='side',r=200,mark:mk=true,light='coral',t=0,r
     g.cel(`M${-r*.055},${-H+r*.05} L${-r*.03},${-H-r*.08} L${r*.03},${-H-r*.08} L${r*.055},${-H+r*.05}Z`,p.cap,{w:w*.6});}
 });},{rot}));}
 export const PAL={G,M}; // tavolozze del gigante e del mercante: si cambiano (Object.assign) per vestire un altro eroe
+
+export const INT={passes,lwOf,cel2,heavy,tube,giantHeadPass,giantNeck,merchantHeadPass,slimNeck,bodyUp,SR,HR2,GR,HR,HS,MC,GC,wrap,px,T,clipPts,mp,slimEar,cluster,dash,flip,expr}; // pezzi interni, per attori.js

@@ -3,7 +3,35 @@
 Anime a inchiostro, notte blu contro luce corallo, camera a scatti, voci dei personaggi. **È lo stile predefinito**; il metro è "Il mercante della pioggia 1".
 Guarda `catalogo-scene.jpg` (Mercante, due capitoli) e `catalogo-tazza.jpg` ("La tazza d'oro", rifatta con il kit): `esempio/` ne contiene copione e scene, parti da lì.
 
-## 0. Pronto all'uso: `parti/cap3-tazza.js`
+## 0. Prima scelta: il settore decide volti e luogo
+**Lo stile è sempre quello del Mercante 1, i personaggi e gli ambienti no: cambiano con il settore del cliente** (scelta di Vincenzo). Guarda `catalogo-settori.jpg` e `catalogo-varianti.jpg`.
+```js
+import {castPer,settoreDa} from '../settori.js'; import {dentro,fuori,oroAria} from '../ambienti.js'; import {attoreIn} from '../attori.js';
+const {grande,eroe,folla}=castPer('ristorante','Osteria del Porto Vecchio',{accento:'#c4402e'});   // settoreDa(brief.settore) da' il settore
+dentro(s,'ristorante');                                        // oppure fuori(s,'ristorante',{insegna:'OSTERIA',riga:'DEL PORTO VECCHIO',colore:'#2f62a8'})
+attoreIn(s,grande,{x:540,y:1560,S:.7},t=>({view:'front',light:'split',expr:'shout',mouth:c.bocca(t,'G')*.95,armL:[-300,-620]}),t=>t>2);   // ultimo: true quando la camera e' sul volto
+```
+| settore | `dentro` | grande · eroe | per |
+|---|---|---|---|
+| `ristorante` | cucina con forno acceso | cliente esigente · cuoca | ristoranti, bar, pizzerie, cantine |
+| `mare` | grotta marina col molo; `fuori` = gozzo e borgo bianco (chiama `muovi(t)`) | signore dello yacht · skipper | barche, lidi, escursioni |
+| `auto` | officina con attrezzi, gomme, auto sul ponte | venditore vistoso · meccanica | officine, concessionari, noleggi |
+| `salute` | studio con poltrona, farmaci, finestra | paziente spaventato · dottoressa | studi medici, dentisti, farmacie |
+| `ospitalita` | reception in pietra, chiavi, ulivi | turista · padrona di casa | hotel, B&B, masserie, eventi |
+| `artigiano` | laboratorio con forno e scaffali | committente · artigiano | ceramica, edilizia, falegnami, olio |
+| `negozio` | boutique con specchio e abiti | cliente vanitoso · sarta | abbigliamento, arredo, shop |
+| `bellezza` | salone con specchi a lampadine | omone irsuto · parrucchiere | parrucchieri, estetica |
+| `sport` | palestra con pesi | campione · allenatrice | palestre, corsi |
+| `ufficio` | studio con libri e città | capo gessato · consulente | professionisti, immobiliari, software |
+- **`castPer(settore, nome cliente)` cambia pelle, capelli, barba, occhiali, sesso e colori**: due ristoranti non hanno mai lo stesso cast, lo stesso cliente ha sempre il suo. Riusalo in tutti i suoi film.
+  Metti in `accento` il colore del marchio. Per un ritocco: `castPer(s,n,{eroe:{donna:true,capelli:'coda',veste:{col:'#...'}}})`. Mai somiglianze volute con il titolare o con persone vere.
+- Settore non in tabella: prendi il più vicino e cambia `muro` e `mezzo` con `stanza(s,{parete,pav,muro:g=>...,mezzo:[z,box,g=>...]})`, usando `cassa`, `banco`, `lampada`, `auto`, `gozzo`, `piatto`, `vaso`, `ulivo`, `borgo`.
+- Attore: `pelle` chiara|rosata|olivastra|bruna|scura · `capelli` corto|ciuffo|riccio|calvo|caschetto|lungo|coda|chignon · `cappello` toque|berretto|capitano|paglia|cuffia|coppola|fascia|bandana · `barba`, `baffi` ('corti'|'manubrio'|true), `occhiali`,
+  `veste.sopra` camicia|maglia|canotta|giacca|camice|doppiopetto|tuta|felpa|vestito + `grembiule, cravatta, papillon, gilet, bretelle, righe, quadri, fiori, gessato, stetoscopio, metro, catena, sciarpa`. Viste: front, 3q, back.
+- Voci: `G` grave per il grande, `D` donna o `M` uomo per l'eroe, `N` narratore. Un effetto forte non deve cadere sopra una battuta: mettilo 0,2 s prima.
+- Film completo da cui partire: `esempio-settore/` ("Oggi", osteria). Il cast giapponese (`cast.js`, `cap1-3`) serve solo a storie ambientate in Giappone.
+
+## 0b. Altri scenari: `parti/cap3-tazza.js`
 - Scenari interi, una riga l'uno: `sala(s)` castello con paraventi d'oro · `bottega(s)` laboratorio di notte con scaffali e luna · `mare(s)` con `giunca` (chiama `muovi(t)` in `upd`) · `valle(s)` monti, villaggio, fiume d'oro.
 - `colosso(s,{x,y,S,flip},t=>posa,t=>vicino)`: il gigante con la testa nitida nei primi piani. `platea(s,[[x,misura,seed]])` teste scure in primo piano. `oroAria(s)` pulviscolo.
 - `scaffali`, `vaso`, `paraventi`, `ombra`, `graffa`, `tazza(g,{crepe,oro,lacca,graffe,cocci})`, `vena(g,punti,w)` (filo d'oro su qualsiasi linea).

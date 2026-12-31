@@ -17,7 +17,10 @@ camera a scatti, personaggi che parlano. Ogni film deve sembrare dello stesso st
 | **`leggenda`** (il predefinito, a tutti i livelli) | quello del Mercante 1 | sempre, salvo richiesta diversa nel brief |
 | `ritagli` | cartone di carta, narratore calmo | **solo se il brief lo chiede per nome** |
 
-Tempo indicativo in `leggenda`: 30-60 min se la storia usa sale, strade, mare, bottega e personaggi già pronti; di più per ogni ambiente o abito nuovo.
+**Personaggi e ambiente cambiano con il settore del cliente**: `settoreDa(brief.settore)` e `castPer(settore, nome cliente, {accento: colore del marchio})` (GUIDA, sezione 0).
+Mai lo stesso cast per due clienti, mai il cast giapponese fuori da una storia giapponese. Scrivi nelle note il settore usato.
+
+Tempo indicativo in `leggenda`: 30-60 min con gli ambienti dei dieci settori; di più per ogni ambiente nuovo.
 Non passare a `ritagli` per fare prima: se non ce la fai, un film più corto nello stile giusto.
 
 ## 1. Come si lavora: veloci perché non si ridisegna ciò che c'è
@@ -30,7 +33,7 @@ controlli sono già pronti; il tuo tempo va nell'**idea** e nei 1-3 disegni che 
    Intanto leggi `animati/kit/<stile>/GUIDA.md` e guarda con Read i suoi cataloghi `.jpg`. Non leggere il codice delle parti.
 2. **Idea e copione** (sezione 2). Scrivi `film.json`, poi `python3 prepara.py`: stampa quanto dura ogni piano e quando cade ogni
    parola. Sistema gli AVVISO adesso, sul testo: dopo costa dieci volte tanto.
-3. **Scene**: tutte in `scene/a.js`, in una volta sola, partendo da `esempio/a.js`: in `leggenda` ogni piano ha 3-4 inquadrature dello stesso set, scritte con `cam(s,t,[[secondo,F(ingrandimento,x,y),rotazione],...])`. Ogni azione agganciata a `c.a('parola')`.
+3. **Scene**: tutte in `scene/a.js`, in una volta sola, partendo da `esempio-settore/a.js`: in `leggenda` ogni piano ha 3-4 inquadrature dello stesso set, scritte con `cam(s,t,[[secondo,F(ingrandimento,x,y),rotazione],...])`. Ogni azione agganciata a `c.a('parola')`.
 4. **Guarda** `node render.mjs foglio 3` (10-20 secondi, tutto il film in un'immagine) e passa la lista in fondo alla GUIDA.
    Correggi **tutto insieme**, riguarda solo i piani toccati (`foglio 4 2,5,7`). **Al massimo 3 giri.**
 5. **Bozza e controlli**: `node render.mjs bozza` (circa 1 min), `python3 controlla.py`. Gli ERRORE si correggono sempre; ogni AVVISO
@@ -49,8 +52,9 @@ con le voci di un altro servizio al posto di queste.
 - Parti da un **dettaglio vero** che ha solo lui (orario, prodotto, mestiere, luogo, difetto simpatico) e chiediti: "e se fosse vivo?",
   "e se la prendessimo alla lettera?". Scrivi 5 idee da una riga in `idee.md`, scegli quella che si capisce **senza audio** e che
   non andrebbe bene per un concorrente. Metti le altre 4 nelle note: sono i prossimi video.
-- Stile `leggenda`: la **leggenda o la storia vera del mestiere** del cliente (la tazza riparata con l'oro per un ceramista), con due forze diseguali: un gigante
-  che vuole, un piccolo che trova la mossa. Se il fatto è una leggenda, il film lo dice ("Dice la leggenda"). Le pose si vedono, i volti si leggono, l'oggetto del mestiere è l'eroe.
+- Stile `leggenda`: una storia nel mondo del cliente, con due forze diseguali: un grande che vuole, un piccolo che trova la mossa. Nasce da un **fatto vero del cliente**
+  ("solo pesce di giornata" → il ricco che vuole il pesce spada e una cuoca con un menu di una parola: "Oggi") o dalla leggenda vera del suo mestiere.
+  Il grande è un personaggio di fantasia: mai un critico o un cliente che dà un giudizio sul locale, sembrerebbe una recensione. Se il fatto è una leggenda, il film lo dice ("Dice la leggenda"). Le pose si vedono, i volti si leggono, l'oggetto del mestiere è l'eroe.
 - Stile `ritagli`: protagonista una cosa del cliente che prende vita (un pesce, una valigia), non "un imprenditore".
 - Il primo fotogramma mostra già la stranezza. Il verdetto a metà arriva con la musica muta. L'ultima immagine richiama la prima.
 - Il nome del cliente sta nella didascalia e nella pagina; dentro gli scenari (`facciata`, `SCHERMI.sito`) solo in `ritagli`. Logo vero solo se l'ha dato lui.
