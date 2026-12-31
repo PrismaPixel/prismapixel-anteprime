@@ -2,7 +2,7 @@
 
 Anime a inchiostro, notte blu contro luce corallo, camera a scatti, voci dei personaggi. Guarda `catalogo-scene.jpg`: sono i due capitoli del
 "Mercante della pioggia" (PrismaPixel), già disegnati in `parti/`. È lo stile di maggior effetto e il **più lento**: ogni storia ambientata altrove
-chiede scenari e abiti nuovi. Si usa per il livello `completa`, quando il cliente ha una storia vera da raccontare.
+chiede scenari e abiti nuovi. Si usa per il livello `lungo`, quando il cliente ha una storia vera da raccontare.
 
 ## 1. La storia
 - **Una storia vera** legata al tema (fondatori, mestiere, luogo): due forze diseguali, un'umiliazione, una mossa furba, un'immagine che dice tutto.

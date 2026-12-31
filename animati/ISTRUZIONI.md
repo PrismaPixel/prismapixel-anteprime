@@ -12,7 +12,7 @@ ricordarsi del cliente. Quando serve far vedere il prodotto **vero**, il lavoro 
 | stile | com'è | quando | tempo indicativo |
 |---|---|---|---|
 | **`ritagli`** (il predefinito) | cartone di carta, umorismo asciutto, narratore calmo | quasi sempre: negozi, ristoranti, B&B, servizi, app, prodotti | 15-30 min |
-| `leggenda` | anime a inchiostro, notte blu e luce corallo, camera a scatti, voci dei personaggi | solo livello `completa` e solo se c'è una **storia vera** forte (fondatore, mestiere, luogo) | 60-120 min |
+| `leggenda` | anime a inchiostro, notte blu e luce corallo, camera a scatti, voci dei personaggi | solo livello `lungo` e solo se c'è una **storia vera** forte (fondatore, mestiere, luogo) | 60-120 min |
 
 ## 1. Come si lavora: veloci perché non si ridisegna ciò che c'è
 
@@ -53,11 +53,13 @@ con le voci di un altro servizio al posto di queste.
 | livello | contenuti | uscita |
 |---|---|---|
 | `prima` | **1 film da 15-20 s**, stile `ritagli`, 9:16 | bozza 540 × 960 nella pagina; il finale si fa dopo l'ok |
-| `completa` | **1 film fino a 45 s** (`ritagli` o `leggenda`) + **un secondo gancio** (primi 1-2 piani e prima frase diversi, il resto uguale) | finali 1080 × 1920 |
+| `completa` (**a pagamento, 29 €** scalati dal pacchetto video) | **1 film fino a 30 s**, stile `ritagli` + **un secondo gancio** (primi 1-2 piani e prima frase diversi, il resto uguale) | finali 1080 × 1920 |
+| `lungo` (**a pagamento, 49 €** scalati dal pacchetto video) | **1 film fino a 60 s** in stile `ritagli`, oppure **una `leggenda` fino a 45 s** se c'è una storia vera forte | finale 1080 × 1920 |
 | `mese` (cliente in abbonamento) | il numero di film di `brief.contenuti`, 15-25 s, stile `ritagli`, stesso protagonista per tutti (diventa la sua mascotte) | finali 1080 × 1920 |
 | `revisione` | solo il pezzo richiesto, dai sorgenti salvati (sezione 5) | come il livello d'origine |
 
-16:9 (`"formato":"16x9"`) solo se il brief lo chiede. Crediti: 0. `brief.una_tantum`: versione definitiva, come `completa`.
+I livelli `completa` e `lungo` partono solo dopo il pagamento (lo verifica il venditore): non chiedere conferme. I prezzi non vanno mai nella pagina.
+16:9 (`"formato":"16x9"`) solo se il brief lo chiede. Crediti: 0. `brief.una_tantum`: versione definitiva, le quantità scritte nella voce venduta.
 Lingua: italiano verificato; francese, spagnolo e inglese (`"lingua"`) sono possibili ma la voce va controllata frase per frase con `controlla.py`
 e segnata "da far ascoltare a un madrelingua" nelle note.
 
