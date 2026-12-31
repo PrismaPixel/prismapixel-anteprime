@@ -1,0 +1,210 @@
+{
+ "titolo": "Dieci monete",
+ "settore": "mare",
+ "cliente": "PrismaPixel",
+ "stile": "leggenda",
+ "formato": "9x16",
+ "musica": "epica",
+ "voci": {
+  "G": {
+   "el": "Perseo"
+  }
+ },
+ "piani": [
+  {
+   "fn": "s1",
+   "testo": [
+    {
+     "v": "G",
+     "t": "Una moneta!",
+     "tono": "deep voice, booming"
+    },
+    {
+     "t": "È il prezzo più basso del porto. Eppure, non sale nessuno.",
+     "aria": 0.35
+    }
+   ],
+   "suoni": [
+    [
+     "onde",
+     0,
+     0.45
+    ],
+    [
+     "brillio",
+     "moneta",
+     0.35
+    ],
+    [
+     "gabbiano",
+     "nessuno",
+     0.45
+    ]
+   ]
+  },
+  {
+   "fn": "s2",
+   "testo": [
+    {
+     "t": "Accanto, una ragazza ne chiede dieci.",
+     "tono": "warmly, curious"
+    }
+   ],
+   "tr": "frusta-dx",
+   "coda": 0.25,
+   "suoni": [
+    [
+     "onde",
+     0,
+     0.35
+    ],
+    [
+     "campanella",
+     "dieci",
+     0.2
+    ]
+   ]
+  },
+  {
+   "fn": "s3",
+   "testo": [
+    {
+     "v": "G",
+     "t": "Dieci? Per la stessa isola?",
+     "tono": "deep voice, laughing, mocking"
+    }
+   ],
+   "tr": "zoom",
+   "suoni": [
+    [
+     "onde",
+     0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "fn": "s4",
+   "testo": [
+    {
+     "v": "D",
+     "t": "Arrivi prima dell'alba. Asciutto. I bagagli, li porto io. E se non arrivi, non paghi.",
+     "tono": "calm, confident"
+    }
+   ],
+   "tr": "zoom",
+   "suoni": [
+    [
+     "carta",
+     "asciutto",
+     0.3
+    ],
+    [
+     "timbro",
+     "paghi",
+     0.35
+    ]
+   ],
+   "coda": 0.7
+  },
+  {
+   "fn": "s5",
+   "testo": [
+    {
+     "t": "E il molo cambia lato.",
+     "tono": "amused"
+    },
+    {
+     "v": "G",
+     "t": "Ma costa dieci volte tanto!",
+     "tono": "deep voice, desperate",
+     "aria": 0.45
+    }
+   ],
+   "tr": "frusta-dx",
+   "suoni": [
+    [
+     "passi",
+     "molo",
+     0.6
+    ],
+    [
+     "folla",
+     0.3,
+     0.35
+    ]
+   ]
+  },
+  {
+   "fn": "s6",
+   "testo": [
+    {
+     "v": "D",
+     "t": "Tu vendi una barca. Io, vendo l'arrivo.",
+     "tono": "calm, softly, proud"
+    }
+   ],
+   "tr": "zoom",
+   "coda": 0.2,
+   "suoni": [
+    [
+     "onde",
+     0,
+     0.3
+    ],
+    [
+     "brillio",
+     "arrivo",
+     0.4
+    ]
+   ]
+  },
+  {
+   "fn": "s7",
+   "testo": [
+    {
+     "t": "Gli altri abbassano il prezzo.",
+     "tono": "warmly, slowly"
+    }
+   ],
+   "tr": "frusta-sx",
+   "musica": "muta",
+   "suoni": [
+    [
+     "vento",
+     0,
+     0.5
+    ],
+    [
+     "carta",
+     "abbassano",
+     0.4
+    ]
+   ]
+  },
+  {
+   "fn": "s8",
+   "testo": [
+    {
+     "t": "Lei, ha alzato il valore.",
+     "tono": "warmly, slowly"
+    }
+   ],
+   "tr": "frusta-dx",
+   "musica": "epica",
+   "coda": 1.0,
+   "suoni": [
+    [
+     "onde",
+     0,
+     0.6
+    ],
+    [
+     "brillio",
+     "valore",
+     0.5
+    ]
+   ]
+  }
+ ]
+}

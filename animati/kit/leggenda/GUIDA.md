@@ -30,6 +30,7 @@ attoreIn(s,grande,{x:540,y:1560,S:.7},t=>({view:'front',light:'split',expr:'shou
   `veste.sopra` camicia|maglia|canotta|giacca|camice|doppiopetto|tuta|felpa|vestito + `grembiule, cravatta, papillon, gilet, bretelle, righe, quadri, fiori, gessato, stetoscopio, metro, catena, sciarpa`. Viste: front, 3q, back.
 - Voci: `G` per il grande, `D` donna o `M` uomo per l'eroe, `N` narratore. Con `"settore"` e `"cliente"` in `film.json`, `python3 voci.py` assegna a ciascuno una voce ElevenLabs
   diversa per cliente e un modo di recitare diverso per settore (`audio/voci_el.json`). Una battuta sola può avere il suo: `{"v":"D","t":"Oggi.","tono":"softly, amused"}`. Un effetto forte non deve cadere sopra una battuta: mettilo 0,2 s prima.
+- Secondo film completo: `esempio-valore/` ("Dieci monete", porto di notte): da copiare `molo` (con isola, faro e `luce`), `lanterne` (riempiono il cielo), `cartello` (lavagna con scritte a tempo), `barca` con passeggeri, `moneta`, `valigia`, `gabbiano`.
 - Film completo da cui partire: `esempio-settore/` ("Oggi", osteria). Il cast giapponese (`cast.js`, `cap1-3`) serve solo a storie ambientate in Giappone.
 
 ## 0b. Altri scenari: `parti/cap3-tazza.js`
