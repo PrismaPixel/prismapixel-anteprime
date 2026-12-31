@@ -8,10 +8,10 @@ const ombra=(s,x,y,w)=>s.layer({x,y,box:[-w,-40,w,40],draw:g=>g.soft(10,0,w*.8,1
 
 export const molo=(d,c)=>{const s=new Shot(),R=V.porto(s),tp=c.a('pesce')-.12,ta=c.a('appuntamento');
   s.layer({x:0,y:0,z:-600,box:[0,0,W,700],anim:true,draw:(g,t)=>{O.gabbiano(g,300+t*70,430-t*18,1.15,Math.sin(t*9));O.gabbiano(g,760+t*48,560-t*30,.8,Math.sin(t*10+2));}});
-  const spr=s.layer({x:360,y:1186,z:-170,box:[-300,-330,300,40],anim:true,draw:(g,t)=>{for(let i=0;i<16;i++){const k=(t-tp+.28)/.62-i*.008;if(k<0||k>1)continue;const a=-2.6+i*.14;g.el(Math.cos(a)*k*250,Math.sin(a)*k*330+k*k*330,13*(1-k)+3,17*(1-k)+3,i%3?'#cfe9ef':'#ffffff');}}});
+  const spr=s.layer({x:360,y:1186,z:-170,box:[-300,-330,300,40],anim:true,draw:(g,t)=>O.spruzzi(g,t,tp-.3)});spr.mesh.renderOrder=R.acqua;
   const val=s.layer({x:560,y:R.y-6,box:[-190,-230,190,30],res:1.4,draw:g=>{g.soft(16,-2,150,15,'#0a1020',.32,8);O.valigia(g,0,0,250);}});
-  const p=ilPesce(s,{x:560,y:980,k:1.5,z:20}),oro=s.layer({x:838,y:640,z:60,box:[-170,-170,170,170],draw:g=>O.orologio(g,0,0,122,12,55)});
-  s.upd=(t,t2)=>{cam(s,t,'avanti',1.1);const k=prog(t2,tp-.3,tp+.12);p.alpha=t2<tp-.3?0:1;p.x=lerp(330,560,k);p.y=lerp(1240,1012,k)-Math.sin(k*3.14)*430;p.rot=lerp(-1.1,0,ease(k));const q=t2-(tp+.12),sq=q<0?[1,1]:[[1.12,.86],[.95,1.06],[1.02,.98],[1,1]][Math.min(3,Math.floor(q*12))];p.sx=1.5*sq[0];p.sy=1.5*sq[1];p.y+=q>0?(1-sq[1])*90+Math.sin(t2*5)*2:0;val.sy=q>0&&q<.17?.93:1;pop(oro,t2,ta);oro.rot=Math.sin(t2*9)*.05*(t2>ta);
+  const p=ilPesce(s,{x:560,y:980,k:1.5,z:20}),su=p.mesh.renderOrder,oro=s.layer({x:838,y:640,z:60,box:[-170,-170,170,170],draw:g=>O.orologio(g,0,0,122,12,55)});
+  s.upd=(t,t2)=>{cam(s,t,'avanti',1.1);const k=prog(t2,tp-.3,tp+.12);p.alpha=t2<tp-.3?0:1;p.mesh.renderOrder=k<.45?R.acqua:su;p.x=lerp(330,560,k);p.y=lerp(1240,1012,k)-Math.sin(k*3.14)*430;p.rot=lerp(-1.1,0,ease(k));const q=t2-(tp+.12),sq=q<0?[1,1]:[[1.12,.86],[.95,1.06],[1.02,.98],[1,1]][Math.min(3,Math.floor(q*12))];p.sx=1.5*sq[0];p.sy=1.5*sq[1];p.y+=q>0?(1-sq[1])*90+Math.sin(t2*5)*2:0;val.sy=q>0&&q<.17?.93:1;pop(oro,t2,ta);oro.rot=Math.sin(t2*9)*.05*(t2>ta);
     p.P.occhio=t2<ta?[.3,0]:[.7,-1];p.P.palp=t2<ta?.18:.34;p.P.bocca=t2<ta?'smile':'flat';};return s;};
 
 export const arrivo=(d,c)=>{const s=new Shot(),R=V.facciata(s,{insegna:'OSTERIA',sotto:'del Porto Vecchio',menu:['crudi','pescato','vini']});

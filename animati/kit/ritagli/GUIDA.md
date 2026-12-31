@@ -43,7 +43,7 @@ Schema in cima a `prepara.py`. I tempi non si scrivono mai: escono dalla voce. L
 
 ### Oggetti
 `parti/oggetti.js`: pesce, gozzo, gabbiano, nuvola, piatto + CIBI (orecchiette, spaghetti, crudo, pescatoArrosto), calice, bottiglia,
-pentola, valigia, cartello, orologio, lanterna, foglio, luna, sole, sbuffi, vapore, zzz.
+pentola, valigia, cartello, orologio, lanterna, foglio, luna, sole, sbuffi, spruzzi, vapore, zzz.
 `parti/forno.js`: loaf, baguette, jar, bottle, plate, sack, basket, crate, pan, garlic, peppers, peel, rollpin, scale, eggs, oven, flames, shelf,
 board, lamp. `parti/interni.js`: skyline, books, leafPlant, mug, pencils. `parti/paese.js`: awning, signboard, wheel, house, olive, cypress,
 trullo, bunting, pot, pigeon, planetGroup, space. Le firme: `grep -n "export function" parti/*.js | cut -c1-160`.
