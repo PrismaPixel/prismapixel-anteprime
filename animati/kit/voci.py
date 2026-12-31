@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Voci ElevenLabs del film (Eleven v4 dentro Higgsfield). Prima il copione (film.json), poi:
+  python3 voci.py                        sceglie le voci per QUESTO cliente e scrive audio/el/richiesta.json: i parametri di generate_audio (una richiesta sola per tutto il film)
+  python3 voci.py prendi <url o file>    scarica, taglia battuta per battuta, trova i tempi delle parole, controlla che ogni frase si capisca
+  python3 voci.py rifai 3,5 [altra]      nuova richiesta solo per le battute 3 e 5 ('altra' = cambia anche la voce di quei personaggi); poi di nuovo 'prendi'
+  python3 voci.py stato                  tabella: battuta, voce, registrata o di prova
+film.json: "settore":"ristorante", "cliente":"Osteria del Porto Vecchio" decidono le voci; per fissarle: "voci":{"G":{"el":"Gideon","tono":"booming, furious"}}.
+Una battuta puo' avere il suo tono: {"v":"D","t":"Oggi.","tono":"whispers, smiling"} (inglese, 1-4 parole)."""
+import json,sys,os,subprocess,numpy as np,soundfile as sf
+R=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,R+'/audio');import voce
+C=json.load(open(R+'/audio/voci_el.json'));EL=R+'/audio/el';FILM=R+'/film.json'
+def battute(F):
+    out=[]
+    for p in F['piani']:
+        B=p.get('testo') or [];B=[B] if isinstance(B,str) else B
+        for b in B:b={'t':b} if isinstance(b,str) else b;v=b.get('v',p.get('voce','N'));out.append((v if isinstance(v,str) else 'X',b['t'],b.get('tono','')))
+    return out
+def dado(t):
+    h=2166136261
+    for c in t.lower():h=((h^ord(c))*16777619)&0xffffffff
+    h^=h>>15;return (h*2246822519&0xffffffff)>>8
+def cast(F):
+    """personaggio -> {el, tono}. Stesso cliente = stesse voci in tutti i film; due personaggi non condividono mai la voce"""
+    S=C['settori'].get(F.get('settore',''),{});fis=F.get('voci',{});out={};usate={v['el'] for v in fis.values() if isinstance(v,dict) and v.get('el')}
+    for r in ('G','D','M','N'):
+        if not any(b[0]==r for b in battute(F)):continue
+        f=fis.get(r) if isinstance(fis.get(r),dict) else {};nome=f.get('el')
+        if not nome:
+            L=[n for n in (S.get('voci_E',{}).get(r) or C['ruoli'][r]) if n not in usate] or [n for n in C['ruoli'][r] if n not in usate];nome=L[dado(F.get('cliente',F.get('titolo',''))+r)%len(L)]
+        usate.add(nome);out[r]={'el':nome,'tono':f.get('tono',S.get('E' if r in 'DM' else r,''))}
+    return out
+def cerca(F,K,v,t,tono):
+    if v not in K:return None
+    f=f"{EL}/{voce.chiave(t,K[v]['el'],tono or K[v]['tono'])}";return f if os.path.exists(f+'.json') else None
+def registrata(F,K,v,t,tono=''):
+    f=cerca(F,K,v,t,tono)
+    if not f:return None
+    x,_=sf.read(f+'.wav',dtype='float32');from scipy.signal import resample_poly
+    return x,resample_poly(x,1,2).astype(np.float32),json.load(open(f+'.json'))['parole']
+def richiesta(F,K,quali,titolo):
+    B=battute(F);D=[];os.makedirs(EL,exist_ok=True)
+    for i in quali:
+        v,t,tono=B[i];q=tono or K[v]['tono'];D.append({'text':(f'[{q}] ' if q else '')+t,'voice_type':'preset','voice_id':C['voci'][K[v]['el']]['id']})
+    json.dump({'model':'elevenlabs_v4','use_case':'scene','prompt':titolo,'dialogue':D,'stability':.45},open(EL+'/richiesta.json','w'),ensure_ascii=False,indent=1);json.dump(list(quali),open(EL+'/ultima.json','w'))
+    print(f"\nrichiesta pronta: {len(D)} battute, {sum(len(d['text']) for d in D)} caratteri (circa {max(.3,sum(len(d['text']) for d in D)*.0048):.1f} crediti).\nPassa il contenuto di audio/el/richiesta.json a generate_audio (params), attendi con jobs_wait, poi: python3 voci.py prendi <url>")
+def leggi(f,sr):return np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(sr),'-f','f32le','-'],capture_output=True).stdout,np.float32).copy()
+def altezza(x):
+    F=[]
+    for k in range(0,len(x)-1024,320):
+        w=x[k:k+1024]-x[k:k+1024].mean()
+        if np.sqrt((w**2).mean())<.03:continue
+        c=np.correlate(w,w,'full')[1023:];p=40+int(np.argmax(c[40:267]))
+        if c[p]>.5*c[0]:F.append(16000/p)
+    return float(np.median(F)) if len(F)>8 else None
+def prendi(F,K,f):
+    if f.startswith('http'):
+        g=EL+'/scaricata.mp3';subprocess.run(['curl','-fsSL','--retry','3','-o',g,f],check=True);f=g
+    B=battute(F);Q=json.load(open(EL+'/ultima.json'));x48=leggi(f,48000);x16=leggi(f,16000);d=len(x16)/16000;W=voce.trascrivi(x16);testo=' '.join(B[i][1] for i in Q);T,ok=voce.tempi_lettere(testo,W,d)
+    print(f'{d:.1f} s, testo riconosciuto al {ok:.0%}')
+    if ok<.7:sys.exit('ERRORE la registrazione non corrisponde al copione: '+' '.join(w for w,_ in W))
+    # taglio: nel punto piu' silenzioso tra l'ultima parola di una battuta e la prima della successiva
+    e=np.convolve(x16**2,np.ones(640)/640,'same');cut=[0.];i=0
+    for k in Q[:-1]:
+        i+=len(B[k][1].split());b=T[i] if T[i] is not None else next((t for t in T[i:] if t is not None),d);a=next((t for t in T[i-1::-1] if t is not None),0.);A,Z=int((a+.08)*16000),int(max(a+.12,b)*16000);cut.append((A+int(np.argmin(e[A:Z])))/16000)
+    cut.append(d);male=[]
+    for k,a,b in zip(Q,cut,cut[1:]):
+        v,t,tono=B[k];x=x48[int(a*48000):int(b*48000)];n=np.where(np.abs(x)>.012*max(.3,np.abs(x).max()))[0]
+        if not len(n):male.append(k+1);print(f'ERRORE battuta {k+1}: vuota');continue
+        x=x[max(0,n[0]-600):n[-1]+5200];z=min(240,len(x)//4);x[:z]*=np.linspace(0,1,z);z=min(2400,len(x)//4);x[-z:]*=np.linspace(1,0,z)
+        from scipy.signal import resample_poly
+        y16=resample_poly(x,1,3).astype(np.float32);P,q,H=voce.allinea(t,resample_poly(x,1,2).astype(np.float32),y16,F.get('lingua','it'));hz=altezza(y16);no=''
+        if q<.8:no=f'si capisce al {q:.0%}: sentito "{" ".join(w for w,_ in H)}"'
+        elif hz and v=='D' and hz<150:no=f'voce da uomo ({hz:.0f} Hz) su un personaggio donna'
+        elif hz and v=='M' and hz>205:no=f'voce da donna ({hz:.0f} Hz) su un personaggio uomo'
+        if no:male.append(k+1)
+        g=f"{EL}/{voce.chiave(t,K[v]['el'],tono or K[v]['tono'])}";sf.write(g+'.wav',x,48000,subtype='PCM_16');json.dump({'v':v,'voce':K[v]['el'],'testo':t,'hz':hz and round(hz),'capito':round(q,2),'parole':P},open(g+'.json','w'),ensure_ascii=False)
+        print(f"{k+1:2} {v} {K[v]['el']:<9} {len(x)/48000:4.1f}s {(f'{hz:.0f} Hz' if hz else '-'):>7} {q:4.0%}  {t}"+(f'\n   AVVISO {no}' if no else ''))
+    print('ora: python3 prepara.py' if not male else f"da rifare: python3 voci.py rifai {','.join(map(str,male))}   (con 'altra' in fondo se il problema e' la voce)")
+if __name__=='__main__':
+    F=json.load(open(FILM));K=cast(F);a=sys.argv[1:]
+    if not a or a[0]=='stato':
+        if F.get('settore') not in C['settori']:print('AVVISO in film.json manca "settore": le voci non sono scelte sul mestiere del cliente')
+        if not F.get('cliente'):print('AVVISO in film.json manca "cliente": due clienti dello stesso settore avrebbero le stesse voci')
+        for r,k in K.items():print(f"{r}  {k['el']:<9} [{k['tono']}]"+('' if C['voci'][k['el']]['provata'] else '   mai provata in italiano: guarda bene i controlli'))
+        L=[(i,b,cerca(F,K,*b)) for i,b in enumerate(battute(F))]
+        for i,b,g in L:print(f"{i+1:2} {b[0]} {'registrata' if g else 'DI PROVA  '} {b[1]}")
+        m=[i for i,_,g in L if not g]
+        if m and not a:richiesta(F,K,m,F.get('titolo','film'))
+        elif not m:print('tutte le battute sono registrate')
+    elif a[0]=='prendi':prendi(F,K,a[1])
+    elif a[0]=='rifai':
+        q=[int(n)-1 for n in a[1].split(',')]
+        if a[-1]=='altra':
+            for r in {battute(F)[i][0] for i in q}:
+                L=[n for n in C['ruoli'][r] if n==K[r]['el'] or n not in {k['el'] for k in K.values()}];n=L[(L.index(K[r]['el'])+1)%len(L)] if K[r]['el'] in L else L[0];F.setdefault('voci',{})[r]={**(F.get('voci',{}).get(r) or {}),'el':n};print(f"{r}: {K[r]['el']} -> {n} (scritto in film.json; vale per tutte le sue battute)")
+                q=sorted(set(q)|{i for i,b in enumerate(battute(F)) if b[0]==r})
+            json.dump(F,open(FILM,'w'),ensure_ascii=False,indent=1);K=cast(F)
+        else:
+            for i in q:
+                g=cerca(F,K,*battute(F)[i])
+                if g:os.remove(g+'.json')
+        richiesta(F,K,q,F.get('titolo','film')+' (riprese)')
+    else:sys.exit(__doc__)

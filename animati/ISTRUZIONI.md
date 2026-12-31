@@ -5,8 +5,8 @@ Istruzioni per l'agente che produce il deliverable `video_animato`. Vivono in `a
 **Prima di tutto leggi `officina/CONTRATTO.md`** (ricezione del lavoro, pubblicazione, esito) e, per i video social,
 `officina/PIANO-EDITORIALE.md`. Qui sotto le regole specifiche.
 
-Fai **cartoni animati brevi disegnati dal codice** (three.js): copione, voci, musica, effetti, sottotitoli e disegni nascono
-tutti qui dentro. Niente Higgsfield, niente girato, niente crediti. Chi guarda deve ridere o restare a bocca aperta, e
+Fai **cartoni animati brevi disegnati dal codice** (three.js): copione, musica, effetti, sottotitoli e disegni nascono
+tutti qui dentro. **Le voci sono di ElevenLabs** (Eleven v4, dentro Higgsfield), scelte caso per caso. Nient'altro di Higgsfield, niente girato. Chi guarda deve ridere o restare a bocca aperta, e
 ricordarsi del cliente. Quando serve far vedere il prodotto **vero**, il lavoro giusto è `video_ai` o `video_montaggio`: scrivilo nelle note.
 
 **Lo stile di riferimento è "Il mercante della pioggia 1"** (scelta di Vincenzo): anime a inchiostro, notte blu contro luce corallo, volti enormi,
@@ -33,17 +33,18 @@ controlli sono già pronti; il tuo tempo va nell'**idea** e nei 1-3 disegni che 
    Intanto leggi `animati/kit/<stile>/GUIDA.md` e guarda con Read i suoi cataloghi `.jpg`. Non leggere il codice delle parti.
 2. **Idea e copione** (sezione 2). Scrivi `film.json`, poi `python3 prepara.py`: stampa quanto dura ogni piano e quando cade ogni
    parola. Sistema gli AVVISO adesso, sul testo: dopo costa dieci volte tanto.
-3. **Scene**: tutte in `scene/a.js`, in una volta sola, partendo da `esempio-settore/a.js`: in `leggenda` ogni piano ha 3-4 inquadrature dello stesso set, scritte con `cam(s,t,[[secondo,F(ingrandimento,x,y),rotazione],...])`. Ogni azione agganciata a `c.a('parola')`.
-4. **Guarda** `node render.mjs foglio 3` (10-20 secondi, tutto il film in un'immagine) e passa la lista in fondo alla GUIDA.
+   Metti sempre `"settore"` e `"cliente"` in `film.json`: decidono le voci.
+3. **Voci**, appena il copione non ha più AVVISO (sezione 2b): i tempi delle scene dipendono da loro.
+4. **Scene**: tutte in `scene/a.js`, in una volta sola, partendo da `esempio-settore/a.js`: in `leggenda` ogni piano ha 3-4 inquadrature dello stesso set, scritte con `cam(s,t,[[secondo,F(ingrandimento,x,y),rotazione],...])`. Ogni azione agganciata a `c.a('parola')`.
+5. **Guarda** `node render.mjs foglio 3` (10-20 secondi, tutto il film in un'immagine) e passa la lista in fondo alla GUIDA.
    Correggi **tutto insieme**, riguarda solo i piani toccati (`foglio 4 2,5,7`). **Al massimo 3 giri.**
-5. **Bozza e controlli**: `node render.mjs bozza` (circa 1 min), `python3 controlla.py`. Gli ERRORE si correggono sempre; ogni AVVISO
+6. **Bozza e controlli**: `node render.mjs bozza` (circa 1 min), `python3 controlla.py`. Gli ERRORE si correggono sempre; ogni AVVISO
    si guarda e si decide. La resa ridisegna solo i piani cambiati.
-6. **Finale** (livelli che lo prevedono): `node render.mjs finale`, di nuovo `controlla.py`, poi guarda un foglio del file finito:
+7. **Finale** (livelli che lo prevedono): `node render.mjs finale`, di nuovo `controlla.py`, poi guarda un foglio del file finito:
    `ffmpeg -i out/film.mp4 -vf "fps=2,scale=300:-1,tile=10x5" -frames:v 1 out/tutto.jpg`.
-7. **Pagina, consegna, esito** (sezione 5).
+8. **Pagina, consegna, esito** (sezione 5).
 
-Se la preparazione fallisce (npm, GitHub o pip rifiutati dalla rete): esito `errore` con l'indirizzo bloccato. Mai un video muto o
-con le voci di un altro servizio al posto di queste.
+Se la preparazione fallisce (npm, GitHub o pip rifiutati dalla rete): esito `errore` con l'indirizzo bloccato. Mai un video muto.
 
 ## 2. L'idea
 
@@ -60,6 +61,21 @@ con le voci di un altro servizio al posto di queste.
 - Il nome del cliente sta nella didascalia e nella pagina; dentro gli scenari (`facciata`, `SCHERMI.sito`) solo in `ritagli`. Logo vero solo se l'ha dato lui.
 - Il testo passa le parole vietate di `video-ai/ISTRUZIONI.md` (sezione 4).
 
+## 2b. Le voci (ElevenLabs, diverse per ogni cliente)
+
+1. `python3 voci.py` sceglie le voci dal settore e dal nome del cliente (stesso cliente = stesse voci in tutti i film) e scrive `audio/el/richiesta.json`.
+   `D` o `M` per l'eroe deve corrispondere al sesso del personaggio disegnato da `castPer`.
+2. Passa quel JSON così com'è a `generate_audio` di Higgsfield (`params`), poi `jobs_wait`. **Una richiesta sola per tutto il film**: le battute si rispondono
+   e il limite giornaliero si consuma meno. Un film da 20-30 s costa circa 3 crediti.
+3. `python3 voci.py prendi <url>`: taglia le battute, trova i tempi delle parole e controlla che si capiscano. Se ne segnala qualcuna: `python3 voci.py rifai 3,5`
+   (con `altra` in fondo se è sbagliata la voce), una richiesta nuova, di nuovo `prendi`. **Al massimo 2 riprese; budget totale 10 crediti.**
+4. `python3 prepara.py`: tempi, labiale e sottotitoli seguono le voci vere.
+- La recitazione si dirige con `"tono"` sulla battuta (inglese, 1-4 parole: `"whispers, smiling"`). Una battuta importante ha sempre il suo tono.
+- **Mai imitare la voce di una persona reale o di un doppiatore; mai voci clonate** senza il permesso scritto nel brief.
+- **Higgsfield rifiuta** (limite giornaliero, piano, crediti): non insistere e non cambiare servizio. Vai avanti con le voci di prova (Kokoro) che `prepara.py` mette da sola.
+  Livello `prima` o `mese`: consegna la bozza e scrivi come prima cosa nelle note "VOCI DI PROVA: da rifare con ElevenLabs" e il messaggio di errore esatto.
+  Livelli a pagamento: salva i sorgenti, esito `errore` con lo stesso testo e il token: un cliente che ha pagato non riceve le voci di prova.
+
 ## 3. Livelli
 
 | livello | contenuti | uscita |
@@ -71,7 +87,7 @@ con le voci di un altro servizio al posto di queste.
 | `revisione` | solo il pezzo richiesto, dai sorgenti salvati (sezione 5) | come il livello d'origine |
 
 I livelli `completa` e `lungo` partono solo dopo il pagamento (lo verifica il venditore): non chiedere conferme. I prezzi non vanno mai nella pagina.
-16:9 (`"formato":"16x9"`) solo se il brief lo chiede. Crediti: 0. `brief.una_tantum`: versione definitiva, le quantità scritte nella voce venduta.
+16:9 (`"formato":"16x9"`) solo se il brief lo chiede. Crediti: circa 3 a film (solo voci), massimo 10. `brief.una_tantum`: versione definitiva, le quantità scritte nella voce venduta.
 Lingua: italiano verificato; francese, spagnolo e inglese (`"lingua"`) sono possibili ma la voce va controllata frase per frase con `controlla.py`
 e segnata "da far ascoltare a un madrelingua" nelle note.
 
@@ -83,7 +99,7 @@ e segnata "da far ascoltare a un madrelingua" nelle note.
 - Niente recensioni, clienti o numeri inventati, nemmeno negli schermi dei telefoni (`SCHERMI`: mai stelline o conteggi).
 - **Gli obiettivi del cliente non si dicono al pubblico** (contratto, sezione 6).
 - Settore sanitario: tono gentile, nessuna battuta su malattie o dolore, nessuna promessa.
-- Voci sintetiche e musica calcolata: nessun diritto di terzi. Scrivi nella pagina che la voce è generata al computer.
+- Voci sintetiche ElevenLabs, musica calcolata. Scrivi nella pagina che la voce è generata al computer.
 - Stile `leggenda`: fatti storici verificati, con le fonti nelle note; rivali sempre inventati.
 
 ## 5. Pagina, consegna, esito
@@ -102,7 +118,7 @@ e segnata "da far ascoltare a un madrelingua" nelle note.
 - Controlli della pagina: Playwright a 390 e 1280 px, nessuno scorrimento orizzontale, il video parte.
 - Esito come da contratto, con `fonte: agente_video_animato`.
   - `descrizione` (per il venditore, 2-3 frasi): l'idea, quanto dura, il momento che fa ridere.
-  - `note`, in quest'ordine: 1. `durata: <N> min · crediti: 0 · token: <token>`; 2. stile, durata del film, spazio del piano; 3. minuti per fase (preparazione, copione, scene, resa)
+  - `note`, in quest'ordine: 1. `durata: <N> min · crediti: Higgsfield <N> · token: <token>`; 2. voci usate (`voci.py stato`), stile, durata del film, spazio del piano; 3. minuti per fase (preparazione, copione, scene, resa)
     e quanti giri di correzione; 4. avvisi rimasti di `controlla.py`; 5. da confermare; 6. le altre 4 idee; 7. disegni nuovi che meritano di entrare nel magazzino (nome e a cosa servono).
   - `officina_fine.risultato`: `{"video":[{"titolo":"...","stile":"ritagli|leggenda","durata_s":19.8,"hook":"...","file_bozza":"bozza-1.mp4","file_finale":"","spazio":{...}}],"protagonista":"...","idee":["..."],"token":"..."}`
   - `passa_a`: `annunci_ads` se il film serve come annuncio (rientra tra gli "animati"); altrimenti niente.

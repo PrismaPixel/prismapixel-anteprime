@@ -9,17 +9,20 @@ film.json: {"titolo","stile":"ritagli|leggenda","formato":"9x16|16x9","lingua":"
             "suoni":[["pop","parola"],["onde",0.0,0.6]],   nome, parola detta o secondo nel piano, volume
             "musica":"solare|muta", "arg":{}}]}"""
 import json,sys,os,re,statistics as st
-R=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,R+'/audio');import voce
-F=json.load(open(R+'/film.json'));S=F['stile'];L=F.get('lingua','it');fps=24
+R=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,R+'/audio');import voce;sys.path.insert(0,R);import voci
+F=json.load(open(R+'/film.json'));KV=voci.cast(F);prova=[];S=F['stile'];L=F.get('lingua','it');fps=24
 aria0={'ritagli':.12,'leggenda':.30}[S];tr0={'ritagli':'taglio','leggenda':None}[S]
 TR={'taglio':None,'dissolvenza':{'type':'dissolve','n':8},'frusta-giu':{'type':'whip','dx':0,'dy':1,'n':16},'frusta-su':{'type':'whip','dx':0,'dy':-1,'n':16},'frusta-dx':{'type':'whip','dx':1,'dy':0,'n':16},'frusta-sx':{'type':'whip','dx':-1,'dy':0,'n':16},'zoom':{'type':'zoom','dx':0,'dy':0,'n':16}}
 giro=['frusta-giu','zoom','frusta-dx','frusta-su','zoom','frusta-sx'];avvisi=[];linee=[];piani=[];t=0.;fine=0.
 for i,p in enumerate(F['piani']):
     B=p.get('testo') or [];B=[{'t':B}] if isinstance(B,str) else [{'t':b} if isinstance(b,str) else b for b in B];mie=[]
     for k,b in enumerate(B):
-        v=b.get('v',p.get('voce','N'));x=voce.parla(b.get('dire',b['t']),F.get('voci',{}).get(v,v) if isinstance(v,str) else v,S,L,b.get('velocita',p.get('velocita',1.)))
+        v=b.get('v',p.get('voce','N'));rec=voci.registrata(F,KV,v,b['t'],b.get('tono','')) if isinstance(v,str) else None
+        if rec:x48,x,W=rec
+        else:x48=None;prova.append(b['t']);x=voce.parla(b.get('dire',b['t']),(F.get('voci',{}).get(v,v) if 'voci' in (F.get('voci',{}).get(v) or {}) else v) if isinstance(v,str) else v,S,L,b.get('velocita',p.get('velocita',1.)))
         a=b.get('aria',p.get('aria',aria0) if k==0 else aria0);ini=max(fine+a,t+(p.get('attacco',0) if k==0 else 0)) if linee or i else .12+p.get('attacco',0)
-        W=voce.parole(b['t'],b.get('dire'),x,L);linee.append({'v':v if isinstance(v,str) else 'X','text':b['t'],'start':ini,'len':len(x)/voce.SR,'parole':W,'env':voce.bocca(x),'x':x});mie.append(linee[-1]);fine=ini+W[-1][2]
+        if not rec:W=voce.parole(b['t'],b.get('dire'),x,L)
+        linee.append({'v':v if isinstance(v,str) else 'X','text':b['t'],'start':ini,'len':len(x)/voce.SR,'parole':W,'env':voce.bocca(x),'x':x,'x48':x48});mie.append(linee[-1]);fine=ini+W[-1][2]
     # il taglio cade 2 fotogrammi prima della prima parola (4 con frusta e zoom)
     tr=p.get('tr',tr0) or (giro[(i-1)%len(giro)] if i else 'taglio');tr=TR[tr] if i else None;ant=(4 if tr and tr['type']!='dissolve' else 2)/fps
     ini=0. if i==0 else (max(t,mie[0]['start']-ant) if mie else t);f0=round(ini*fps)
@@ -58,7 +61,7 @@ cap=[{'t':round(a-.02,3),'e':round(b-.02,3),'x':x} for a,b,x in cap]
 shots=[]
 for q in piani:
     T0=q['f0']/fps;shots.append({'mod':q['mod'],'fn':q['fn'],'frames':q['frames'],**({'tr':q['tr']} if q['tr'] else {}),'arg':q['arg'],'parole':[[w[0],round(l['start']+w[1]-T0,3)] for l in q['linee'] for w in l['parole']],'voci':[{'v':l['v'],'t':round(l['start']-T0,3),'env':l['env']} for l in q['linee']]})
-json.dump({'titolo':F.get('titolo',''),'stile':S,'formato':F.get('formato','9x16'),'font':F.get('font',[]),**({'subY':F['subY']} if 'subY' in F else {}),'lines':[{'v':l['v'],'text':l['text'],'start':round(l['start'],3),'end':round(l['start']+l['parole'][-1][2],3)} for l in linee],'shots':shots,'captions':cap},open(R+'/story.json','w'),ensure_ascii=False,indent=1)
+json.dump({'titolo':F.get('titolo',''),'stile':S,'formato':F.get('formato','9x16'),'font':F.get('font',[]),**({'subY':F['subY']} if 'subY' in F else {}),'voci_prova':len(prova),'lines':[{'v':l['v'],'text':l['text'],'start':round(l['start'],3),'end':round(l['start']+l['parole'][-1][2],3)} for l in linee],'shots':shots,'captions':cap},open(R+'/story.json','w'),ensure_ascii=False,indent=1)
 # ---------- tabella e avvisi di stile
 D=sum(s['frames'] for s in shots)/fps;print(f"{F.get('titolo','')}  ·  {S} {F.get('formato','9x16')}  ·  {D:.1f} s  ·  {len(shots)} piani")
 for i,(q,s) in enumerate(zip(piani,shots)):
@@ -75,5 +78,6 @@ else:
 for l in linee:
     if len(l['parole'])>16:avvisi.append('frase oltre 16 parole: '+l['text'])
 if par/D>3.6:avvisi.append(f'{par/D:.1f} parole al secondo: troppo fitto')
+if prova:avvisi.append(f'{len(prova)} battute su {len(linee)} hanno la voce di prova: va bene per montare, non per consegnare (python3 voci.py)')
 for a in avvisi:print('AVVISO',a)
 import colonna;colonna.componi(F,piani,linee,D,R+'/audio')

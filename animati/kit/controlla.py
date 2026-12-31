@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """python3 controlla.py [out/bozza.mp4]  : controlli automatici di stile e tecnica (predefinito: out/film.mp4 se esiste, altrimenti la bozza).
 ERRORE = va corretto. AVVISO = guardalo e decidi. Esce con 1 se ci sono errori."""
-import json,subprocess,sys,os,re,difflib,unicodedata,statistics as st,numpy as np
+import json,subprocess,sys,os,re,difflib,statistics as st,numpy as np
 R=os.path.dirname(os.path.abspath(__file__));S=json.load(open(R+'/story.json'));F=json.load(open(R+'/film.json'));f=sys.argv[1] if len(sys.argv)>1 else next(p for p in(R+'/out/film.mp4',R+'/out/bozza.mp4') if os.path.exists(p))
 err=[];avv=[];sh=S['shots'];st0=np.cumsum([0]+[s['frames'] for s in sh]);rit=S['stile']=='ritagli';w,h=(90,160) if S['formato']!='16x9' else (160,90)
 v=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-vf',f'scale={w}:{h}:flags=area','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout,np.uint8).reshape(-1,h,w,3).astype(np.float32)
@@ -44,16 +44,15 @@ import pyloudnorm as pl
 L=pl.Meter(sr).integrated_loudness(x);print(f'audio: {L:.1f} LUFS, picco {np.abs(x).max():.2f}')
 if not -17<L<-12:err.append(f'volume {L:.1f} LUFS (serve circa -14)')
 # la voce si capisce? il riconoscitore riscrive ogni frase dal mix finale
-W=R+'/voci/sherpa-onnx-whisper-small/'
-if os.path.exists(W+'small-tokens.txt'):
-    import sherpa_onnx
-    r=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=W+'small-encoder.int8.onnx',decoder=W+'small-decoder.int8.onnx',tokens=W+'small-tokens.txt',language=F.get('lingua','it'),num_threads=os.cpu_count());m,sm=sf.read(R+'/audio/mono16.wav',dtype='float32')
-    pl_=lambda s:re.sub(r'[^a-z0-9 ]','',''.join(c for c in unicodedata.normalize('NFD',s.lower()) if not unicodedata.combining(c)))
+sys.path.insert(0,R+'/audio');import voce
+if os.path.exists(R+'/voci/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/tokens.txt'):
+    m,sm=sf.read(R+'/audio/mono16.wav',dtype='float32')
     for l in S['lines']:
-        q=r.create_stream();q.accept_waveform(sm,np.concatenate([np.zeros(3200,np.float32),m[int(max(0,l['start']-.12)*sm):int((l['end']+.22)*sm)],np.zeros(6400,np.float32)]));r.decode_stream(q);k=difflib.SequenceMatcher(None,pl_(l['text']).replace(' ',''),pl_(q.result.text).replace(' ','')).ratio()
-        if k<.82:avv.append(f'voce poco chiara ({k:.0%}): "{l["text"]}" -> sentito "{q.result.text.strip()}". Prova "dire" con una grafia piu\' semplice')
+        q=' '.join(w for w,_ in voce.trascrivi(m[int(max(0,l['start']-.12)*sm):int((l['end']+.22)*sm)]));k=difflib.SequenceMatcher(None,voce.norm(l['text']),voce.norm(q)).ratio()
+        if k<.85:avv.append(f'voce poco chiara ({k:.0%}): "{l["text"]}" -> sentito "{q}". Abbassa gli effetti sopra la battuta o rifalla con voci.py')
     print(f'voce: {len(S["lines"])} frasi riascoltate')
 else:avv.append('riconoscitore vocale non ancora scaricato: voce non ricontrollata')
+if S.get('voci_prova'):(err if os.path.basename(f)=='film.mp4' else avv).append(f'{S["voci_prova"]} battute con la voce di prova: il finale vuole le voci ElevenLabs (python3 voci.py)')
 # sottotitoli
 for c in S['captions']:
     if c['e']-c['t']<.3:avv.append(f'sottotitolo troppo breve ({c["e"]-c["t"]:.2f} s): {c["x"]}')

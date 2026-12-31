@@ -86,6 +86,8 @@ def componi(F,piani,linee,D,cart):
             else:t=T0+dove
             x=FX[nome]();put(fx,x/np.abs(x).max(),t-.02,.62*g)
     for l in linee:
+        if l.get('x48') is not None:   # registrazione ElevenLabs: gia' calda e nitida, si livella e basta
+            x=hp(l['x48'].astype(float),65);r=np.sqrt((x[np.abs(x)>.02*np.abs(x).max()]**2).mean());put(vo,np.tanh(x/r*.17/.75)*.75,l['start']);continue
         x=resample_poly(l['x'],2,1);x=hp(x,65 if l['v']=='G' else 78);x=x+.24*bp(x,140,280)+.19*hp(x,3400)
         if l['v']=='G':x=x+.35*np.tanh(3*bp(x,90,420))
         put(vo,np.tanh(x/np.abs(x).max()*1.55)*.63,l['start'])

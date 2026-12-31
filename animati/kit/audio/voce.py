@@ -1,4 +1,5 @@
-# Voci (Kokoro, aperto) + tempi delle parole. Usato da prepara.py. Le frasi gia' fatte restano in cache: si rifa' solo cio' che cambia.
+# Voci e tempi delle parole. Usato da prepara.py. Le registrazioni ElevenLabs (audio/el, scritte da voci.py) hanno la precedenza;
+# dove mancano parla la voce di prova Kokoro, che serve a montare e NON va consegnata. Le frasi gia' fatte restano in cache.
 import numpy as np,soundfile as sf,os,hashlib,re,json
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));M=os.environ.get('VOCI',R+'/voci')+'/kokoro-multi-lang-v1_0/';SR=24000
 _=None
@@ -64,3 +65,53 @@ def parole(testo,dire,x,lingua='it'):
     return out
 def bocca(x):
     n=SR//24;e=np.array([np.sqrt(np.mean(x[i:i+n]**2)) for i in range(0,len(x),n)]);return [round(float(v),2) for v in np.clip(e/(np.percentile(e,92)+1e-6),0,1)]
+
+# ---------- registrazioni ElevenLabs
+import unicodedata,difflib
+norm=lambda s:re.sub(r'[^a-z0-9]','',''.join(c for c in unicodedata.normalize('NFD',s.lower()) if not unicodedata.combining(c)))
+def chiave(testo,nome,tono=''):return hashlib.sha1(json.dumps([testo,nome,tono]).encode()).hexdigest()[:14]
+_r=None
+def trascrivi(x16):
+    """[[parola, secondo d'inizio]] di quello che si sente davvero (parakeet, 80 ms di precisione)"""
+    global _r
+    if _r is None:
+        import sherpa_onnx;P=os.environ.get('VOCI',R+'/voci')+'/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/'
+        _r=sherpa_onnx.OfflineRecognizer.from_transducer(encoder=P+'encoder.int8.onnx',decoder=P+'decoder.int8.onnx',joiner=P+'joiner.int8.onnx',tokens=P+'tokens.txt',model_type='nemo_transducer',num_threads=min(4,os.cpu_count()))
+    q=_r.create_stream();q.accept_waveform(16000,np.concatenate([np.zeros(4800,np.float32),np.asarray(x16,np.float32),np.zeros(8000,np.float32)]));_r.decode_stream(q);W=[]
+    for k,t in zip(q.result.tokens,q.result.timestamps):
+        if k[:1] in ' \u2581' or not W:W.append([k.strip(' \u2581'),max(0.,t-.3)])
+        else:W[-1][0]+=k
+    return W
+def tempi_lettere(testo,W,durata):
+    """secondo in cui comincia ogni parola di testo.split(), agganciando le lettere sentite a quelle scritte; None dove non corrisponde"""
+    A=''.join(norm(w) for w in testo.split());B='';tb=[]
+    for i,(w,t) in enumerate(W):
+        n=norm(w);z=W[i+1][1] if i+1<len(W) else min(durata,t+.09*len(n)+.05);z=min(z,t+.12*len(n)+.05);B+=n;tb+=[t+(z-t)*k/max(1,len(n)) for k in range(len(n))]
+    m={}
+    for a,b,n in difflib.SequenceMatcher(None,A,B,autojunk=False).get_matching_blocks():
+        for k in range(n):m[a+k]=tb[b+k]
+    out=[];i=0
+    for w in testo.split():
+        n=len(norm(w));k=next((k for k in range(min(2,n)) if i+k in m),None);out.append(None if k is None else m[i+k]-.06*k);i+=n
+    return out,difflib.SequenceMatcher(None,A,B,autojunk=False).ratio()
+def allinea(testo,x24,x16,lingua='it'):
+    """come parole(), ma con i tempi sentiti nella registrazione; le parole non riconosciute si interpolano"""
+    P=testo.split();n=np.where(np.abs(x24)>.012*max(.3,np.abs(x24).max()))[0];A,B=n[0]/SR,n[-1]/SR;W=trascrivi(x16);T,ok=tempi_lettere(testo,W,B)
+    if ok<.6:return parole(testo,None,x24,lingua),ok,W
+    T[0]=A
+    for i in range(1,len(T)):
+        if T[i] is not None and T[i]<=(max(t for t in T[:i] if t is not None)+.03):T[i]=None
+    i=0
+    while i<len(T):
+        if T[i] is None:
+            j=next((k for k in range(i,len(T)) if T[k] is not None),len(T));a=T[i-1];b=T[j] if j<len(T) else B;L=[max(1,len(norm(w))) for w in P[i-1:j]];s=0
+            for k in range(i,j):s+=L[k-i];T[k]=a+(b-a)*s/sum(L)
+            i=j
+        else:i+=1
+    S=pause(x24);out=[]
+    for i,w in enumerate(P):
+        z=T[i+1] if i+1<len(P) else B
+        for a,b in S:
+            if T[i]+.05<a<z and b>=z-.12:z=a;break
+        out.append([w,round(float(T[i]),3),round(float(max(z,T[i]+.05)),3)])
+    return out,ok,W

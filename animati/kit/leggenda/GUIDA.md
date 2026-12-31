@@ -28,7 +28,8 @@ attoreIn(s,grande,{x:540,y:1560,S:.7},t=>({view:'front',light:'split',expr:'shou
 - Settore non in tabella: prendi il più vicino e cambia `muro` e `mezzo` con `stanza(s,{parete,pav,muro:g=>...,mezzo:[z,box,g=>...]})`, usando `cassa`, `banco`, `lampada`, `auto`, `gozzo`, `piatto`, `vaso`, `ulivo`, `borgo`.
 - Attore: `pelle` chiara|rosata|olivastra|bruna|scura · `capelli` corto|ciuffo|riccio|calvo|caschetto|lungo|coda|chignon · `cappello` toque|berretto|capitano|paglia|cuffia|coppola|fascia|bandana · `barba`, `baffi` ('corti'|'manubrio'|true), `occhiali`,
   `veste.sopra` camicia|maglia|canotta|giacca|camice|doppiopetto|tuta|felpa|vestito + `grembiule, cravatta, papillon, gilet, bretelle, righe, quadri, fiori, gessato, stetoscopio, metro, catena, sciarpa`. Viste: front, 3q, back.
-- Voci: `G` grave per il grande, `D` donna o `M` uomo per l'eroe, `N` narratore. Un effetto forte non deve cadere sopra una battuta: mettilo 0,2 s prima.
+- Voci: `G` per il grande, `D` donna o `M` uomo per l'eroe, `N` narratore. Con `"settore"` e `"cliente"` in `film.json`, `python3 voci.py` assegna a ciascuno una voce ElevenLabs
+  diversa per cliente e un modo di recitare diverso per settore (`audio/voci_el.json`). Una battuta sola può avere il suo: `{"v":"D","t":"Oggi.","tono":"whispers, smiling"}`. Un effetto forte non deve cadere sopra una battuta: mettilo 0,2 s prima.
 - Film completo da cui partire: `esempio-settore/` ("Oggi", osteria). Il cast giapponese (`cast.js`, `cap1-3`) serve solo a storie ambientate in Giappone.
 
 ## 0b. Altri scenari: `parti/cap3-tazza.js`
