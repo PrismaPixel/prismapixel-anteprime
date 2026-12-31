@@ -1,47 +1,647 @@
 {
- "_": "Voci ElevenLabs (Eleven v4 dentro Higgsfield, voice_type preset). hz ed escursione misurati sui provini italiani; 'provata': false = mai ascoltata in italiano, voci.py la controlla da solo al ritiro. Se un id viene rifiutato: list_voices e aggiorna.",
- "voci": {
-  "Gideon":   {"id":"1ad38ba4-9cc4-4f2f-9fde-b0fefdf67ae5","s":"M","hz":106,"esc":2.11,"provata":true},
-  "Julian":   {"id":"95429266-c0ac-4137-a209-63b8812b0f23","s":"M","hz":130,"esc":2.11,"provata":true},
-  "Marcus":   {"id":"6f98d3dd-324f-4845-8c28-c1d1647a06cd","s":"M","hz":140,"esc":1.76,"provata":true},
-  "Arthur":   {"id":"30fc8796-ceb6-4a66-b3a7-4a145ef7f346","s":"M","hz":151,"esc":2.27,"provata":true},
-  "Bram":     {"id":"549ff70a-3ee7-4f04-a4d9-89a24fab7709","s":"M","hz":158,"esc":1.74,"provata":true},
-  "Alistair": {"id":"d9d5c263-f84e-4752-97b5-3750fcc6fd2f","s":"M","provata":false},
-  "Harrison": {"id":"573e5163-59b3-4926-aab1-951ef2985f81","s":"M","provata":false},
-  "Vlad":     {"id":"e5666b9c-99a2-4fac-8b4e-abee078b186d","s":"M","provata":false},
-  "Onyx":     {"id":"8911390e-4b59-459b-ba84-19010917e1df","s":"M","provata":false},
-  "Caspian":  {"id":"ef70cc83-3015-4bad-9359-0ea968c43ec0","s":"M","provata":false},
-  "Remy":     {"id":"b9c5c5db-4eb7-468a-a0b7-d06423af0335","s":"M","provata":false},
-  "Andre":    {"id":"f1e8226e-2248-4d5f-b43c-0a79e9949dbf","s":"M","provata":false},
-  "Sterling": {"id":"dc382508-c8bd-443c-8cb2-46e57b8d2e6f","s":"M","provata":false},
-  "Orion":    {"id":"ed69c516-92d2-4b30-a967-617737a342e5","s":"M","provata":false},
-  "Elena":    {"id":"ca83ca7f-c186-493d-bd69-0d765fa861b2","s":"D","provata":false},
-  "Nora":     {"id":"d081b915-6623-4a44-bacf-80d0f1c90a03","s":"D","provata":false},
-  "Sienna":   {"id":"41023a48-71ab-478a-bea7-c7b5a78f6b36","s":"D","provata":false},
-  "Marisol":  {"id":"75e72cd5-011b-4130-a474-e8b1ab341f04","s":"D","provata":false},
-  "Ines":     {"id":"023ebf5e-1970-40d8-825c-a5ef6a1dd4ff","s":"D","provata":false},
-  "Mabel":    {"id":"fa64fba4-ad02-405e-99d0-1f085d87c706","s":"D","provata":false},
-  "Gia":      {"id":"530df032-c311-483b-a750-cb3c9e1bcdfd","s":"D","provata":false},
-  "Imogen":   {"id":"3811e986-0891-47cf-a1f5-78a1d62a547a","s":"D","provata":false},
-  "Vesper":   {"id":"c3204739-4084-41a3-9dc5-c805b307ec18","s":"D","provata":false},
-  "Livia":    {"id":"984ddbed-83d3-5388-84ce-02fe6c24befa","s":"D","provata":false}
+ "_": "Voci ElevenLabs. 'elevenlabs' = connettore ElevenLabs, voci madrelingua italiane della libreria (la strada principale). 'higgsfield' = riserva: Eleven v4 dentro Higgsfield, voci con il solo nome; hz ed esc misurati sui provini. Se un id viene rifiutato: creative_list_voices (languages it) e aggiorna. I toni sono tag di Eleven v4: parole inglesi semplici, senza trattini.",
+ "elevenlabs": {
+  "voci": {
+   "Davide": {
+    "id": "U3HyiSSJTHRKBbV5IOw1",
+    "nome": "Davide - Ironic Italian Storyteller",
+    "s": "M",
+    "com": "caldo, ironico",
+    "provata": false
+   },
+   "Marco": {
+    "id": "peuQAxaNqyhXMFdoSErv",
+    "nome": "Marco Ch. - Warm Italian Narrator",
+    "s": "M",
+    "com": "caldo, pacato",
+    "provata": false
+   },
+   "Lorenzo": {
+    "id": "QirolVcmAXzNRz6tKzaW",
+    "nome": "Lorenzo - Warm and Engaging",
+    "s": "M",
+    "com": "profondo, da romanzo",
+    "provata": false
+   },
+   "LorenzoPro": {
+    "id": "9cHQDEdx91MQTGmVpZoT",
+    "nome": "Lorenzo - Warm, professional Italian",
+    "s": "M",
+    "com": "chiaro, cordiale",
+    "provata": false
+   },
+   "Massimo": {
+    "id": "PCnIBI3k0F44i1I24YD5",
+    "nome": "Massimo - Mellow and Grounded",
+    "s": "M",
+    "com": "rilassato, basso",
+    "provata": false
+   },
+   "Matteo": {
+    "id": "Em71Jq6wx2KoMa86B00c",
+    "nome": "Matteo - Friendly & Enthusiast Podcast",
+    "s": "M",
+    "com": "vivace, da guida locale",
+    "provata": false
+   },
+   "Gianluigi": {
+    "id": "2zAHSxT1qm8rVRZLem8X",
+    "nome": "Gianluigi - Warm, Deep & Cinematic",
+    "s": "M",
+    "com": "profondo, da cinema",
+    "provata": false
+   },
+   "Carlo": {
+    "id": "EGmRnOKITANtkDRjvxVq",
+    "nome": "Carlo - Voice for narrative advertising",
+    "s": "M",
+    "com": "energico, da spot",
+    "provata": false
+   },
+   "Perseo": {
+    "id": "RhMuIPeBfnw96S06LmFX",
+    "nome": "Perseo - Deep, Engaging, Natural",
+    "s": "M",
+    "com": "profondo, sicuro",
+    "provata": false
+   },
+   "Roberto": {
+    "id": "QNOc7tJnuv44WNiU8qEx",
+    "nome": "Roberto - Deep & Natural Italian Voice",
+    "s": "M",
+    "com": "profondo, ricco",
+    "provata": false
+   },
+   "Nenneri": {
+    "id": "EUB39iBkSWvtMTIGWmNE",
+    "nome": "Nenneri - Dynamic Narrator & Character",
+    "s": "M",
+    "com": "teatrale, grande escursione",
+    "provata": false
+   },
+   "Alessandro": {
+    "id": "CwcWI0kjW6h9b9BNlLT3",
+    "nome": "Alessandro T. - calm, friendly, engaging",
+    "s": "M",
+    "com": "convincente, calmo",
+    "provata": false
+   },
+   "Saul": {
+    "id": "NgyXmJQZFCUlVRVron2W",
+    "nome": "Saul - Warm & Expressive Italian Male Voice",
+    "s": "M",
+    "com": "allegro",
+    "provata": false
+   },
+   "Giuseppe": {
+    "id": "K5RXegHHeV35eBuCVxri",
+    "nome": "Giuseppe - Narratore italiano",
+    "s": "M",
+    "com": "giovane, deciso",
+    "provata": false
+   },
+   "Alex": {
+    "id": "utGCf84AzZ9QiVd8PvJy",
+    "nome": "Alex - Deep & Calm",
+    "s": "M",
+    "com": "profondo, colloquiale",
+    "provata": false
+   },
+   "Lodovico": {
+    "id": "uA5aGNikV4gcPbh3C2IT",
+    "nome": "Lodovico-giovane voce italiana",
+    "s": "M",
+    "com": "giovane, espressivo",
+    "provata": false
+   },
+   "Giulia": {
+    "id": "7itfebRFmfmZSBSR31JR",
+    "nome": "Giulia - Calda e Narrativa",
+    "s": "D",
+    "com": "calda, medio bassa",
+    "provata": false
+   },
+   "GiuliaViva": {
+    "id": "uC9VI5XrTxXRNlCzGSKR",
+    "nome": "Giulia - Animated and Passionate",
+    "s": "D",
+    "com": "vibrante",
+    "provata": false
+   },
+   "Stella": {
+    "id": "exATa44ZUcsstQSIV2RM",
+    "nome": "Stella – Expressive & Dynamic Character",
+    "s": "D",
+    "com": "espressiva, da personaggio",
+    "provata": false
+   },
+   "Melania": {
+    "id": "yFIyzPMCVx0YH40nkloP",
+    "nome": "Melania",
+    "s": "D",
+    "com": "elegante, luminosa",
+    "provata": false
+   },
+   "Simona": {
+    "id": "HKiPKi8GDXhcIoBzK4ZE",
+    "nome": "Simona - Host",
+    "s": "D",
+    "com": "matura",
+    "provata": false
+   },
+   "Francesca": {
+    "id": "S3RXi1qdUT4is6DxRHdi",
+    "nome": "Francesca - Passionate and spirited",
+    "s": "D",
+    "com": "intensa",
+    "provata": false
+   },
+   "Chiara": {
+    "id": "aSErrNA1YEDI076ZwOX1",
+    "nome": "Chiara - Husky and Intimate",
+    "s": "D",
+    "com": "roca, intima",
+    "provata": false
+   },
+   "Cristina": {
+    "id": "5HXcxRzFtleufHXVGG6h",
+    "nome": "Cristina - Gentle storyteller",
+    "s": "D",
+    "com": "gentile, paziente",
+    "provata": false
+   },
+   "ElenaV": {
+    "id": "XaXO3jDm0fAd9aCZy5yN",
+    "nome": "Elena V. (HQ) Warm Storyteller&Voiceover",
+    "s": "D",
+    "com": "vellutata, da audiolibro",
+    "provata": false
+   },
+   "Andromeda": {
+    "id": "Vij3nOd1u0L4xCy5U9Ws",
+    "nome": "Andromeda - Expressive, Natural",
+    "s": "D",
+    "com": "autorevole, naturale",
+    "provata": false
+   },
+   "Elettra": {
+    "id": "G0q9AYE8QsarSbMtaIEu",
+    "nome": "Elettra mature actress",
+    "s": "D",
+    "com": "attrice matura",
+    "provata": false
+   },
+   "Nora": {
+    "id": "zFA34HbdHBvF8WhlSusK",
+    "nome": "Nora - Bright Italian Female Narrator",
+    "s": "D",
+    "com": "brillante",
+    "provata": false
+   }
+  }
  },
- "ruoli": {
-  "G": ["Gideon","Vlad","Onyx","Harrison","Orion","Sterling"],
-  "M": ["Julian","Marcus","Bram","Remy","Andre","Caspian"],
-  "D": ["Elena","Marisol","Ines","Gia","Sienna","Livia","Nora","Vesper"],
-  "N": ["Arthur","Marcus","Julian","Alistair","Harrison","Imogen","Livia","Nora"]
+ "higgsfield": {
+  "voci": {
+   "Gideon": {
+    "id": "1ad38ba4-9cc4-4f2f-9fde-b0fefdf67ae5",
+    "s": "M",
+    "hz": 106,
+    "esc": 2.11,
+    "provata": true
+   },
+   "Julian": {
+    "id": "95429266-c0ac-4137-a209-63b8812b0f23",
+    "s": "M",
+    "hz": 130,
+    "esc": 2.11,
+    "provata": true
+   },
+   "Marcus": {
+    "id": "6f98d3dd-324f-4845-8c28-c1d1647a06cd",
+    "s": "M",
+    "hz": 140,
+    "esc": 1.76,
+    "provata": true
+   },
+   "Arthur": {
+    "id": "30fc8796-ceb6-4a66-b3a7-4a145ef7f346",
+    "s": "M",
+    "hz": 151,
+    "esc": 2.27,
+    "provata": true
+   },
+   "Bram": {
+    "id": "549ff70a-3ee7-4f04-a4d9-89a24fab7709",
+    "s": "M",
+    "hz": 158,
+    "esc": 1.74,
+    "provata": true
+   },
+   "Alistair": {
+    "id": "d9d5c263-f84e-4752-97b5-3750fcc6fd2f",
+    "s": "M",
+    "provata": false
+   },
+   "Harrison": {
+    "id": "573e5163-59b3-4926-aab1-951ef2985f81",
+    "s": "M",
+    "provata": false
+   },
+   "Vlad": {
+    "id": "e5666b9c-99a2-4fac-8b4e-abee078b186d",
+    "s": "M",
+    "provata": false
+   },
+   "Onyx": {
+    "id": "8911390e-4b59-459b-ba84-19010917e1df",
+    "s": "M",
+    "provata": false
+   },
+   "Caspian": {
+    "id": "ef70cc83-3015-4bad-9359-0ea968c43ec0",
+    "s": "M",
+    "provata": false
+   },
+   "Remy": {
+    "id": "b9c5c5db-4eb7-468a-a0b7-d06423af0335",
+    "s": "M",
+    "provata": false
+   },
+   "Andre": {
+    "id": "f1e8226e-2248-4d5f-b43c-0a79e9949dbf",
+    "s": "M",
+    "provata": false
+   },
+   "Sterling": {
+    "id": "dc382508-c8bd-443c-8cb2-46e57b8d2e6f",
+    "s": "M",
+    "provata": false
+   },
+   "Orion": {
+    "id": "ed69c516-92d2-4b30-a967-617737a342e5",
+    "s": "M",
+    "provata": false
+   },
+   "Elena": {
+    "id": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+    "s": "D",
+    "provata": false
+   },
+   "Nora": {
+    "id": "d081b915-6623-4a44-bacf-80d0f1c90a03",
+    "s": "D",
+    "provata": false
+   },
+   "Sienna": {
+    "id": "41023a48-71ab-478a-bea7-c7b5a78f6b36",
+    "s": "D",
+    "provata": false
+   },
+   "Marisol": {
+    "id": "75e72cd5-011b-4130-a474-e8b1ab341f04",
+    "s": "D",
+    "provata": false
+   },
+   "Ines": {
+    "id": "023ebf5e-1970-40d8-825c-a5ef6a1dd4ff",
+    "s": "D",
+    "provata": false
+   },
+   "Mabel": {
+    "id": "fa64fba4-ad02-405e-99d0-1f085d87c706",
+    "s": "D",
+    "provata": false
+   },
+   "Gia": {
+    "id": "530df032-c311-483b-a750-cb3c9e1bcdfd",
+    "s": "D",
+    "provata": false
+   },
+   "Imogen": {
+    "id": "3811e986-0891-47cf-a1f5-78a1d62a547a",
+    "s": "D",
+    "provata": false
+   },
+   "Vesper": {
+    "id": "c3204739-4084-41a3-9dc5-c805b307ec18",
+    "s": "D",
+    "provata": false
+   },
+   "Livia": {
+    "id": "984ddbed-83d3-5388-84ce-02fe6c24befa",
+    "s": "D",
+    "provata": false
+   }
+  },
+  "ruoli": {
+   "G": [
+    "Gideon",
+    "Vlad",
+    "Onyx",
+    "Harrison",
+    "Orion",
+    "Sterling"
+   ],
+   "M": [
+    "Julian",
+    "Marcus",
+    "Bram",
+    "Remy",
+    "Andre",
+    "Caspian"
+   ],
+   "D": [
+    "Elena",
+    "Marisol",
+    "Ines",
+    "Gia",
+    "Sienna",
+    "Livia",
+    "Nora",
+    "Vesper"
+   ],
+   "N": [
+    "Arthur",
+    "Marcus",
+    "Julian",
+    "Alistair",
+    "Harrison",
+    "Imogen",
+    "Livia",
+    "Nora"
+   ]
+  }
  },
  "settori": {
-  "ristorante": {"N":"warm, amused storyteller","G":"booming, pompous, hungry","E":"calm, proud, dry humor"},
-  "mare":       {"N":"adventurous, sea-worn storyteller","G":"loud, arrogant, used to commanding","E":"relaxed, confident, sunny"},
-  "auto":       {"N":"brisk, wry","G":"fast-talking, bragging","E":"practical, unimpressed"},
-  "salute":     {"N":"gentle, reassuring","G":"nervous, trembling, trying to look brave","E":"kind, soft, steady"},
-  "ospitalita": {"N":"unhurried, welcoming","G":"impatient, stressed tourist","E":"affectionate, wise","voci_E":{"D":["Mabel","Nora","Imogen"]}},
-  "artigiano":  {"N":"quiet, reverent","G":"impatient, demanding","E":"humble, weathered, slow"},
-  "negozio":    {"N":"sly, elegant","G":"vain, theatrical","E":"sharp, witty"},
-  "bellezza":   {"N":"playful, gossipy","G":"gruff, embarrassed","E":"flamboyant, cheerful"},
-  "sport":      {"N":"tense, sports-documentary","G":"boasting, powerful","E":"firm, motivating"},
-  "ufficio":    {"N":"clear, ironic","G":"cold, authoritative","E":"polite, precise"}
+  "ristorante": {
+   "N": "warmly, amused",
+   "G": "deep voice, arrogant",
+   "E": "calm, proud",
+   "voci": {
+    "N": [
+     "Davide",
+     "Saul",
+     "ElenaV"
+    ],
+    "G": [
+     "Nenneri",
+     "Roberto",
+     "Perseo"
+    ],
+    "M": [
+     "Alessandro",
+     "Marco",
+     "Alex"
+    ],
+    "D": [
+     "Giulia",
+     "Simona",
+     "Francesca"
+    ]
+   }
+  },
+  "mare": {
+   "N": "warmly, adventurous",
+   "G": "deep voice, arrogant",
+   "E": "relaxed, confident",
+   "voci": {
+    "N": [
+     "Matteo",
+     "Massimo",
+     "Davide"
+    ],
+    "G": [
+     "Perseo",
+     "Nenneri",
+     "Gianluigi"
+    ],
+    "M": [
+     "Alex",
+     "Giuseppe",
+     "Alessandro"
+    ],
+    "D": [
+     "Stella",
+     "GiuliaViva",
+     "Melania"
+    ]
+   }
+  },
+  "auto": {
+   "N": "amused, confident",
+   "G": "boasting, excited",
+   "E": "calm, sarcastic",
+   "voci": {
+    "N": [
+     "Carlo",
+     "Davide",
+     "Marco"
+    ],
+    "G": [
+     "Nenneri",
+     "Roberto",
+     "Saul"
+    ],
+    "M": [
+     "Giuseppe",
+     "Alex",
+     "LorenzoPro"
+    ],
+    "D": [
+     "Simona",
+     "Giulia",
+     "Stella"
+    ]
+   }
+  },
+  "salute": {
+   "N": "softly, warmly",
+   "G": "nervous, trembling voice",
+   "E": "softly, reassuring",
+   "voci": {
+    "N": [
+     "Cristina",
+     "Marco",
+     "ElenaV"
+    ],
+    "G": [
+     "Nenneri",
+     "Saul",
+     "Roberto"
+    ],
+    "M": [
+     "LorenzoPro",
+     "Alessandro",
+     "Marco"
+    ],
+    "D": [
+     "Melania",
+     "Andromeda",
+     "Giulia"
+    ]
+   }
+  },
+  "ospitalita": {
+   "N": "warmly, slowly",
+   "G": "impatient, tired",
+   "E": "warmly, wise",
+   "voci": {
+    "N": [
+     "ElenaV",
+     "Massimo",
+     "Matteo"
+    ],
+    "G": [
+     "Nenneri",
+     "Saul",
+     "Carlo"
+    ],
+    "M": [
+     "Marco",
+     "Alessandro",
+     "Massimo"
+    ],
+    "D": [
+     "Elettra",
+     "Simona",
+     "Chiara"
+    ]
+   }
+  },
+  "artigiano": {
+   "N": "softly, solemn",
+   "G": "impatient, deep voice",
+   "E": "calm, slowly",
+   "voci": {
+    "N": [
+     "Lorenzo",
+     "Massimo",
+     "ElenaV"
+    ],
+    "G": [
+     "Perseo",
+     "Nenneri",
+     "Roberto"
+    ],
+    "M": [
+     "Gianluigi",
+     "Marco",
+     "Alex"
+    ],
+    "D": [
+     "Simona",
+     "Elettra",
+     "Giulia"
+    ]
+   }
+  },
+  "negozio": {
+   "N": "mischievously, elegant",
+   "G": "dramatically, vain",
+   "E": "amused, sarcastic",
+   "voci": {
+    "N": [
+     "Andromeda",
+     "Davide",
+     "Melania"
+    ],
+    "G": [
+     "Nenneri",
+     "Carlo",
+     "Gianluigi"
+    ],
+    "M": [
+     "LorenzoPro",
+     "Lodovico",
+     "Giuseppe"
+    ],
+    "D": [
+     "Stella",
+     "Melania",
+     "Francesca"
+    ]
+   }
+  },
+  "bellezza": {
+   "N": "playful, amused",
+   "G": "deep voice, embarrassed",
+   "E": "excited, cheerful",
+   "voci": {
+    "N": [
+     "Nora",
+     "Davide",
+     "Melania"
+    ],
+    "G": [
+     "Roberto",
+     "Perseo",
+     "Nenneri"
+    ],
+    "M": [
+     "Lodovico",
+     "Saul",
+     "Giuseppe"
+    ],
+    "D": [
+     "GiuliaViva",
+     "Stella",
+     "Francesca"
+    ]
+   }
+  },
+  "sport": {
+   "N": "tense, dramatically",
+   "G": "deep voice, boasting",
+   "E": "firm, confident",
+   "voci": {
+    "N": [
+     "Carlo",
+     "Gianluigi",
+     "Andromeda"
+    ],
+    "G": [
+     "Roberto",
+     "Nenneri",
+     "Perseo"
+    ],
+    "M": [
+     "Giuseppe",
+     "Alessandro",
+     "Matteo"
+    ],
+    "D": [
+     "Francesca",
+     "Stella",
+     "Simona"
+    ]
+   }
+  },
+  "ufficio": {
+   "N": "calm, sarcastic",
+   "G": "cold, authoritative",
+   "E": "polite, confident",
+   "voci": {
+    "N": [
+     "Davide",
+     "Andromeda",
+     "Lorenzo"
+    ],
+    "G": [
+     "Perseo",
+     "Gianluigi",
+     "Roberto"
+    ],
+    "M": [
+     "LorenzoPro",
+     "Alessandro",
+     "Lodovico"
+    ],
+    "D": [
+     "Andromeda",
+     "Melania",
+     "Giulia"
+    ]
+   }
+  }
  }
 }
