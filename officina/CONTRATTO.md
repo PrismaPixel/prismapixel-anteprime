@@ -16,7 +16,7 @@ Il messaggio di avvio contiene un JSON:
   "sessione": "id della conversazione",
   "canale": "demo|whatsapp|instagram|facebook|telegram|linkedin|prova",
   "deliverable": "sito_web",
-  "livello": "completa|revisione|prima",
+  "livello": "completa|lungo|revisione|prima",
   "brief": { "attivita": "", "settore": "", "area": "", "offerta": "", "pubblico": "", "obiettivo": "", "tono": "", "stile_visivo": "", "materiali_cliente": "", "note": "" },
   "modifiche_richieste": "solo per revisione",
   "token_precedente": "solo per revisione: token dell'anteprima da rivedere",

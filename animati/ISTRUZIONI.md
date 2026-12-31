@@ -86,12 +86,12 @@ Se la preparazione fallisce (npm, GitHub o pip rifiutati dalla rete): esito `err
 | livello | contenuti | uscita |
 |---|---|---|
 | `prima` | **1 film da 15-20 s**, stile `leggenda`, 3-5 piani, 9:16 | bozza 540 × 960 nella pagina; il finale si fa dopo l'ok |
-| `completa` (**a pagamento, 49 €** scalati dal pacchetto video) | **1 film fino a 30 s**, stile `leggenda` + **un secondo gancio** (primi 1-2 piani e prima frase diversi, il resto uguale) | finali 1080 × 1920 |
-| `lungo` (**a pagamento, 79 €** scalati dal pacchetto video) | **1 film fino a 60 s** in stile `leggenda` | finale 1080 × 1920 |
+| `completa` | solo per i pacchetti venduti (`brief.una_tantum`): i film scritti nella voce venduta, fino a 30 s l'uno, stile `leggenda` | finali 1080 × 1920 |
+| `lungo` (**l'unico a pagamento singolo, 79 €** scalati dal pacchetto video) | **1 film fino a 60 s** in stile `leggenda` | finale 1080 × 1920 |
 | `mese` (cliente in abbonamento) | il numero di film di `brief.contenuti`, 15-25 s, stile `leggenda`, stesso eroe per tutti | finali 1080 × 1920 |
 | `revisione` | solo il pezzo richiesto, dai sorgenti salvati (sezione 5) | come il livello d'origine |
 
-I livelli `completa` e `lungo` partono solo dopo il pagamento (lo verifica il venditore): non chiedere conferme. I prezzi non vanno mai nella pagina.
+Il livello `lungo` parte solo dopo il pagamento (lo verifica il database): non chiedere conferme. I prezzi non vanno mai nella pagina.
 16:9 (`"formato":"16x9"`) solo se il brief lo chiede. Crediti: solo per le voci (sezione 2b). `brief.una_tantum`: versione definitiva, le quantità scritte nella voce venduta.
 Lingua: italiano verificato; francese, spagnolo e inglese (`"lingua"`) sono possibili ma la voce va controllata frase per frase con `controlla.py`
 e segnata "da far ascoltare a un madrelingua" nelle note.

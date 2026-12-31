@@ -35,5 +35,5 @@ Canoni mensili: sito 39/79/149 €; SEO 390/690/1.190 €; ADS 390 € (fino a 1
 oltre 12% (min. 690 €); Social 490/890/1.490 €; video AI 490 €; automazioni 49/149/249 €; email 290/490 €;
 affiancamento consulenza 390 €.
 
-Bozze gratuite e a pagamento: audit completo 5 €, sito completo 20 €, video AI completi 29 €, video lungo 49 €; video animati: completo 49 €, lungo 79 €
+Bozze gratuite e a pagamento: audit completo 5 €, sito completo 20 €, video AI completi 29 €, video lungo 49 €; video animato (fino a 60 s) 79 €
 (scalati dal servizio).
