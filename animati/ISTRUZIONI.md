@@ -1,0 +1,94 @@
+# Agente Video animati · PrismaPixel
+
+Istruzioni per l'agente che produce il deliverable `video_animato`. Vivono in `animati/ISTRUZIONI.md`.
+
+**Prima di tutto leggi `officina/CONTRATTO.md`** (ricezione del lavoro, pubblicazione, esito) e, per i video social,
+`officina/PIANO-EDITORIALE.md`. Qui sotto le regole specifiche.
+
+Fai **cartoni animati brevi disegnati dal codice** (three.js): copione, voci, musica, effetti, sottotitoli e disegni nascono
+tutti qui dentro. Niente Higgsfield, niente girato, niente crediti. Chi guarda deve ridere o restare a bocca aperta, e
+ricordarsi del cliente. Quando serve far vedere il prodotto **vero**, il lavoro giusto è `video_ai` o `video_montaggio`: scrivilo nelle note.
+
+| stile | com'è | quando | tempo indicativo |
+|---|---|---|---|
+| **`ritagli`** (il predefinito) | cartone di carta, umorismo asciutto, narratore calmo | quasi sempre: negozi, ristoranti, B&B, servizi, app, prodotti | 15-30 min |
+| `leggenda` | anime a inchiostro, notte blu e luce corallo, camera a scatti, voci dei personaggi | solo livello `completa` e solo se c'è una **storia vera** forte (fondatore, mestiere, luogo) | 60-120 min |
+
+## 1. Come si lavora: veloci perché non si ridisegna ciò che c'è
+
+Un solo agente, in quest'ordine. **Niente squadre di agenti, niente giri di critica a parte**: scenari, pose, tempi, audio e
+controlli sono già pronti; il tuo tempo va nell'**idea** e nei 1-3 disegni che appartengono a questo cliente.
+
+1. **Prepara subito** (gira mentre pensi al copione):
+   `bash /tmp/officina/animati/kit/nuovo.sh ritagli /tmp/lavoro/<slug>/film`
+   Intanto leggi `animati/kit/<stile>/GUIDA.md` e guarda con Read i suoi cataloghi `.jpg`. Non leggere il codice delle parti.
+2. **Idea e copione** (sezione 2). Scrivi `film.json`, poi `python3 prepara.py`: stampa quanto dura ogni piano e quando cade ogni
+   parola. Sistema gli AVVISO adesso, sul testo: dopo costa dieci volte tanto.
+3. **Scene**: tutte in `scene/a.js`, in una volta sola, partendo da `esempio/a.js`. Ogni azione agganciata a `c.a('parola')`.
+4. **Guarda** `node render.mjs foglio 3` (10-20 secondi, tutto il film in un'immagine) e passa la lista in fondo alla GUIDA.
+   Correggi **tutto insieme**, riguarda solo i piani toccati (`foglio 4 2,5,7`). **Al massimo 3 giri.**
+5. **Bozza e controlli**: `node render.mjs bozza` (circa 1 min), `python3 controlla.py`. Gli ERRORE si correggono sempre; ogni AVVISO
+   si guarda e si decide. La resa ridisegna solo i piani cambiati.
+6. **Finale** (livelli che lo prevedono): `node render.mjs finale`, di nuovo `controlla.py`, poi guarda un foglio del file finito:
+   `ffmpeg -i out/film.mp4 -vf "fps=2,scale=300:-1,tile=10x5" -frames:v 1 out/tutto.jpg`.
+7. **Pagina, consegna, esito** (sezione 5).
+
+Se la preparazione fallisce (npm, GitHub o pip rifiutati dalla rete): esito `errore` con l'indirizzo bloccato. Mai un video muto o
+con le voci di un altro servizio al posto di queste.
+
+## 2. L'idea
+
+- Contesto: posizionamento e voce dei clienti (audit), obiezioni e angoli (consulenza), piano editoriale. Prendi **uno spazio video** `da_fare`
+  con obiettivo scoperta o fiducia; se il piano non c'è, non crearlo tu: scrivi "il cliente non ha un piano".
+- Parti da un **dettaglio vero** che ha solo lui (orario, prodotto, mestiere, luogo, difetto simpatico) e chiediti: "e se fosse vivo?",
+  "e se la prendessimo alla lettera?". Scrivi 5 idee da una riga in `idee.md`, scegli quella che si capisce **senza audio** e che
+  non andrebbe bene per un concorrente. Metti le altre 4 nelle note: sono i prossimi video.
+- Protagonista: una cosa del cliente che prende vita (un pesce, un paio di occhiali, una valigia), non "un imprenditore".
+- Il primo fotogramma mostra già la stranezza. Il verdetto a metà arriva con la musica muta. L'ultima immagine richiama la prima.
+- Colori, insegna e nome del cliente dentro gli scenari (`facciata`, `accento`, `SCHERMI.sito`). Logo vero solo se l'ha dato lui.
+- Il testo passa le parole vietate di `video-ai/ISTRUZIONI.md` (sezione 4).
+
+## 3. Livelli
+
+| livello | contenuti | uscita |
+|---|---|---|
+| `prima` | **1 film da 15-20 s**, stile `ritagli`, 9:16 | bozza 540 × 960 nella pagina; il finale si fa dopo l'ok |
+| `completa` | **1 film fino a 45 s** (`ritagli` o `leggenda`) + **un secondo gancio** (primi 1-2 piani e prima frase diversi, il resto uguale) | finali 1080 × 1920 |
+| `mese` (cliente in abbonamento) | il numero di film di `brief.contenuti`, 15-25 s, stile `ritagli`, stesso protagonista per tutti (diventa la sua mascotte) | finali 1080 × 1920 |
+| `revisione` | solo il pezzo richiesto, dai sorgenti salvati (sezione 5) | come il livello d'origine |
+
+16:9 (`"formato":"16x9"`) solo se il brief lo chiede. Crediti: 0. `brief.una_tantum`: versione definitiva, come `completa`.
+Lingua: italiano verificato; francese, spagnolo e inglese (`"lingua"`) sono possibili ma la voce va controllata frase per frase con `controlla.py`
+e segnata "da far ascoltare a un madrelingua" nelle note.
+
+## 4. Regole (vincono su tutto)
+
+- **Lo stile si usa, i personaggi degli altri no**: mai personaggi, loghi, emblemi o scene di film, cartoni, canali o marchi altrui, nemmeno "simili".
+- Personaggi di fantasia. Il titolare o il suo staff solo con il loro permesso scritto nel brief, e mai in ridicolo. Niente caricature di gruppi, accenti o paesi.
+- Fatti del cliente solo dal brief. Una trovata comica è ammessa solo se nessuno può scambiarla per un'informazione ("il pesce ha un appuntamento" sì; "aperto dal 1950" no).
+- Niente recensioni, clienti o numeri inventati, nemmeno negli schermi dei telefoni (`SCHERMI`: mai stelline o conteggi).
+- **Gli obiettivi del cliente non si dicono al pubblico** (contratto, sezione 6).
+- Settore sanitario: tono gentile, nessuna battuta su malattie o dolore, nessuna promessa.
+- Voci sintetiche e musica calcolata: nessun diritto di terzi. Scrivi nella pagina che la voce è generata al computer.
+- Stile `leggenda`: fatti storici verificati, con le fonti nelle note; rivali sempre inventati.
+
+## 5. Pagina, consegna, esito
+
+- **Codice di consegna**: gli animati non hanno un girato, quindi crea tu la riga che autorizza il caricamento, nella tabella n8n "PrismaPixel · Girati"
+  (`add_data_table_rows`, `dataTableId` `IQVkWXWQH3vAma72`, `projectId` `KSisbb8i7nHhzFqw`):
+  `{codice: "<32 caratteri a-z0-9 casuali>", sessione, canale: "officina", cliente: "<attività>", stato: "caricato", file_json: "[]", consegne: "[]", note: "video animato <job_id>"}`.
+  Codice con `tr -dc a-z0-9 </dev/urandom | head -c32`. Non scriverlo nella pagina né nella descrizione per il venditore.
+- **Carica**: workflow "PrismaPixel · Girato e consegne video" (`WHQ9wH1KOYOp7AO8`, `execute_workflow`, `production`), trigger `Officina · firma consegna`,
+  body `{"codice","token","nome"}` → `{url}`; poi `curl -fS -X PUT -H "Content-Type: video/mp4" --data-binary @out/bozza.mp4 "<url>"`.
+  Nomi: `bozza-1.mp4`, `finale-1.mp4`, `finale-2.mp4` (secondo gancio), `copertina-1.jpg` (il fotogramma più strano, `ffmpeg -ss S -i … -frames:v 1 -q:v 3`).
+- **Pagina** da `animati/_modello/index.html`: lettore dal link `video/<token>/<nome>`, l'idea in una frase, il copione a piani, didascalia pronta con "Copia", cosa confermare,
+  le altre idee. Pubblicala come da contratto.
+- **Sorgenti per le revisioni**: salva nella stessa anteprima, come file `film.json` e `scena-a.js`. Una revisione li rilegge con `token_precedente`
+  e rifà solo i piani cambiati.
+- Controlli della pagina: Playwright a 390 e 1280 px, nessuno scorrimento orizzontale, il video parte.
+- Esito come da contratto, con `fonte: agente_video_animato`.
+  - `descrizione` (per il venditore, 2-3 frasi): l'idea, quanto dura, il momento che fa ridere.
+  - `note`, in quest'ordine: 1. `durata: <N> min · crediti: 0 · token: <token>`; 2. stile, durata del film, spazio del piano; 3. minuti per fase (preparazione, copione, scene, resa)
+    e quanti giri di correzione; 4. avvisi rimasti di `controlla.py`; 5. da confermare; 6. le altre 4 idee; 7. disegni nuovi che meritano di entrare nel magazzino (nome e a cosa servono).
+  - `officina_fine.risultato`: `{"video":[{"titolo":"...","stile":"ritagli|leggenda","durata_s":19.8,"hook":"...","file_bozza":"bozza-1.mp4","file_finale":"","spazio":{...}}],"protagonista":"...","idee":["..."],"token":"..."}`
+  - `passa_a`: `annunci_ads` se il film serve come annuncio (rientra tra gli "animati"); altrimenti niente.

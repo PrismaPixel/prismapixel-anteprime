@@ -1,0 +1,37 @@
+# Stile LEGGENDA · guida unica
+
+Anime a inchiostro, notte blu contro luce corallo, camera a scatti, voci dei personaggi. Guarda `catalogo-scene.jpg`: sono i due capitoli del
+"Mercante della pioggia" (PrismaPixel), già disegnati in `parti/`. È lo stile di maggior effetto e il **più lento**: ogni storia ambientata altrove
+chiede scenari e abiti nuovi. Si usa per il livello `completa`, quando il cliente ha una storia vera da raccontare.
+
+## 1. La storia
+- **Una storia vera** legata al tema (fondatori, mestiere, luogo): due forze diseguali, un'umiliazione, una mossa furba, un'immagine che dice tutto.
+  Verifica i fatti con una ricerca e metti le fonti nelle note. Ciò che non regge si toglie. Mai un'azienda o una persona vivente come cattivo: rivale inventato.
+- 75-85 parole per 30 s, presente, frasi semplici, 2-3 battute dette dai personaggi (`G` grave, `M` leggero), narratore `N` calmo.
+- 0-3 s: il colpo è già in corso. Poi cosa vuole (un numero, una regola), il piccolo che appare da un dettaglio, la sfida, il ribaltamento.
+  Ultima riga in due metà che rovesciano l'inizio: "I rivali avevano le insegne più grandi. Lui, aveva la pioggia." Nessuna morale, nessun invito.
+
+## 2. Regia: `film.json` → `python3 prepara.py`
+7-9 piani da 2-6 s. Transizioni automatiche (frusta con palo scuro, zoom): scegli la direzione della storia con `tr`. `musica`: epica, tesa, serena, muta.
+
+## 3. Scene: `scene/a.js` → `export function s1(d,c){const s=new Shot(); ... s.upd=t=>{...};return s;}` (tutto a 24 disegni al secondo)
+- **Camera**: uno scatto ogni 1,7 s circa, lungo 0,55-0,9 s, a campana, che cambia davvero inquadratura (volto → campo lunghissimo → dettaglio);
+  tra uno scatto e l'altro 0,5-1 s che continuano a scivolare piano. Un piano di 5 s ha 3-4 inquadrature **dello stesso scenario**.
+  `s.cam.push` (carrello, 2200 = attraversa il piano), `cam.x/y`, `zoom`, `rot` fino a 0,06, sempre con `kf(t,[[t0,v],[t1,v]],ease)`. Il mosso è automatico.
+- **Luce divisa** (la firma): blu notte e, da un lato, corallo con un bordo diagonale netto, su volti, pavimenti, pareti. Figure scure contro luce: bordo arancio (`rim`).
+- Colori: blu #22325c #2e4276 #305398 #5e7dc1 · corallo #e8653b #ca533c · bagliore #f4aa84 #ffb052 · pelle #c37a5c / al blu #a46d86 · oro #d8a63a. Media attorno a (100,88,105):
+  scuro e saturo. Niente grigi, niente carta più chiara di 190.
+- Fondi **dipinti** (pen.brush, pen.wood, blur 3-9), piani di terra veri (`s.ground`), primo piano scuro e sfocato che attraversa l'obiettivo. Figure a inchiostro
+  (`pen.cel`, `pen.ink`) con linea spessa-sottile e **una** sola forma d'ombra netta.
+- `cast.js`: `giant(pen,P)`, `merchant(pen,P)`, `giantHead`, `merchantHead`, `townsman`, `hand`, `umbrella`. P: `view` front|3q|side|back, `expr` calm smile angry shout laugh shock sad
+  (anche `['calm','shock',k]`), `mouth` = `c.bocca(t,'M')*0.9`, `t`, `tilt`, `turn`, `light` coral|blue|split, `rim`, `dark`, `close:true` nei primi piani. Per un nuovo eroe copia
+  `merchant` in un file tuo e cambia abiti, capelli, forme: la struttura resta.
+- `parti/`: cap1-strada (rissa, spazzare, abbraccio), cap1-citta (castelli-negozio, tetti e luna, folla di ombrelli), cap1-gronda, cap2-incendio (fuoco, rovine), cap2-folla
+  (volantini, via piena, città di notte), cap2-emporio (interno lungo, porta e lanterne). Tutte le funzioni sono esportate; le scene intere sono `sA-sH`, `s1-s7` e
+  valgono solo per quella storia. `lips.js` serve solo a loro: per un film nuovo usa `c.bocca`.
+
+## 4. Guardare: `node render.mjs foglio 4`, poi Read. Lista degli errori già pagati
+1. figura che galleggia, compare di colpo o perde i piedi durante lo scatto; 2. disegno cambiato a metà scatto con posizione o misura diversa; 3. asta o manico tagliato o non impugnato;
+4. manica senza mano, dita tagliate dal riquadro; 5. qualcosa che attraversa gli occhi; 6. emozione che non si legge su un volto di 130 px; 7. carta o schermo più chiaro del resto;
+8. linee dei primi piani troppo pesanti o troppo lisce; 9. due primi piani frontali con la stessa posa; 10. nome vero su un cattivo; 11. bordi sfocati nei primi/ultimi 8 fotogrammi.
+Azione e volti tra y 300 e 1390: i sottotitoli stanno a 1480.

@@ -1,7 +1,7 @@
 # Piano editoriale · PrismaPixel
 
 Vale per **tutti gli agenti che producono contenuti social**: `carosello_social` (caroselli e post),
-`script_video` (copioni da girare), `video_ai` (video generati) e `video_montaggio` (girato del cliente montato).
+`script_video` (copioni da girare), `video_ai` (video generati), `video_montaggio` (girato del cliente montato) e `video_animato` (cartoni disegnati).
 Si legge dopo `officina/CONTRATTO.md` e prima delle istruzioni del servizio.
 
 **Regola**: nessun contenuto nasce da solo. Ogni carosello, post, copione o video occupa uno **spazio del piano
@@ -152,6 +152,9 @@ non mettere due contenuti di contatto di fila. Mai date di eventi, offerte o pre
 - **`script_video`**: prende gli spazi reel o video. Il copione segue rubrica, obiettivo e CTA dello spazio.
 - **`video_ai`**: prende gli spazi video che si possono generare (prodotto, luogo, spot). Se i video servono per gli
   annunci, il piano non li vincola: lo scrivi nelle note.
+- **`video_animato`**: cartoni disegnati dal codice. Prende spazi video con obiettivo scoperta o fiducia in cui conta l'idea
+  e non il prodotto vero (quello è di `video_ai` e `video_montaggio`). Lo stesso protagonista può tornare nei mesi: è una
+  rubrica.
 - **Video e canali**: un video verticale 9:16 vale per Reel, TikTok e Shorts. Per i canali `stesso` o `adattato` si
   usa lo stesso video con didascalia, hashtag e copertina di quel canale (un adattamento del video = una didascalia
   in più, non un video nuovo); per un canale `dedicato` il video nasce per quel canale (ritmo, durata, suoni di

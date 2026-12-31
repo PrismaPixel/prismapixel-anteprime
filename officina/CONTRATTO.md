@@ -137,7 +137,7 @@ lo stesso e scrivilo nelle note dell'esito: l'Agent OS non deve mai bloccare un 
 
 ## 4c. Piano editoriale (contenuti social)
 
-`carosello_social`, `script_video`, `video_ai` e `video_montaggio` seguono anche `officina/PIANO-EDITORIALE.md`: ogni
+`carosello_social`, `script_video`, `video_ai`, `video_montaggio` e `video_animato` seguono anche `officina/PIANO-EDITORIALE.md`: ogni
 contenuto occupa uno spazio del piano editoriale del cliente, che il primo agente social crea e gli altri seguono e
 aggiornano. La ricerca di viralità fa parte del piano e si fa solo nei casi scritti lì.
 
@@ -152,6 +152,7 @@ aggiornano. La ricerca di viralità fa parte del piano e si fa solo nei casi scr
 | `script_video` | `video/ISTRUZIONI.md` | attivo (in prova) |
 | `video_ai` | `video-ai/ISTRUZIONI.md` | attivo (in prova) |
 | `video_montaggio` | `montaggio/ISTRUZIONI.md` | attivo (in prova) |
+| `video_animato` | `animati/ISTRUZIONI.md` | in prova: lo avvia solo Vincenzo |
 | `ricerca_clienti` (interno) | `clienti/ISTRUZIONI.md` | attivo (in prova) |
 | `piano_seo` | `seo/ISTRUZIONI.md` | pronto, spento finché Vincenzo non lo attiva |
 | `annunci_ads` | `ads/ISTRUZIONI.md` | attivo (in prova) |

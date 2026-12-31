@@ -1,0 +1,12 @@
+{"titolo":"Il pesce del giorno","stile":"ritagli","formato":"9x16","lingua":"it","musica":"mediterranea",
+"piani":[
+ {"fn":"molo","testo":"Ogni mattina, al porto di Monopoli, un pesce ha un appuntamento.","suoni":[["onde",0,0.5],["gabbiano",0.35,0.5],["pop-basso","pesce",0.8]]},
+ {"fn":"arrivo","testo":"All'Osteria del Porto Vecchio.","suoni":[["campanella","Vecchio",0.5]]},
+ {"fn":"nome","testo":"Lui è il pesce del giorno.","suoni":[["pop","Lui",0.6],["brillio","giorno",0.4]]},
+ {"fn":"ieri","testo":"Quello di ieri, ci prova sempre.","suoni":[["passi",0.1,0.5],["pop-basso","prova",0.7]]},
+ {"fn":"no","testo":"Non entra.","velocita":0.86,"aria":0.25,"coda":0.5,"musica":"muta","suoni":[["porta",0,0.8]]},
+ {"fn":"tavola","testo":"Dentro, lo aspettano la pasta fresca, e un vino pugliese.","musica":"mediterranea-allegra","suoni":[["tonfo","pasta",0.7],["bicchieri","vino",0.7]]},
+ {"fn":"sala","testo":"E qualcuno che ci pensava da tutto l'inverno.","suoni":[["folla",0,0.4],["pop","inverno",0.5]]},
+ {"fn":"martedi","testo":"Il martedì, il pesce riposa.","musica":"serena","suoni":[["onde",0,0.4]]},
+ {"fn":"oste","testo":"Anche l'oste.","aria":0.3,"coda":0.9}
+]}
