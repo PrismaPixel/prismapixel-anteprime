@@ -58,7 +58,8 @@ I film `s01-s10` dentro forno/interni/paese sono in 16:9: si usano solo con `"fo
   `{...CAST.pino,hat:null,hair:'short',flour:false,apron:'#2f5f7c'}`. Personaggi di fantasia: mai la caricatura di una persona vera senza il suo permesso.
 - `pop(layer,t2,t0)` compare con rimbalzo · `cade(layer,t2,t0,y)` cade e si schiaccia (con `sbuffi`) · `muovi(t2,L)` per chi cammina ·
   `cam(s,t,'avanti|indietro|destra|sinistra|sale|scende|colpo',forza)`: una per piano, **mai uguale alla precedente**.
-- `s.label('testo',x,y,{arrow,col,size})` = il nome con la freccia: minuscolo, una volta per film.
+- `s.label('testo',x,y,{arrow,col,size})` = il nome con la freccia: minuscolo, una volta per film, su un fondo calmo (cielo, muro o un velo di foschia). `arrow:'giu'` indica
+  proprio sotto, a `dx` corpi dal centro del testo: controlla che la punta cada sul personaggio.
 
 ### Disegnare un oggetto nuovo (quello che rende il film del cliente)
 Un film nuovo merita **1-3 disegni suoi**: il protagonista e il prodotto. Regole: 2-4 toni piatti, metà destra più scura con `dk(col,.14)`,

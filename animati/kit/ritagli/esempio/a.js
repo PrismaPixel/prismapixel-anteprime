@@ -19,8 +19,8 @@ export const arrivo=(d,c)=>{const s=new Shot(),R=V.facciata(s,{insegna:'OSTERIA'
   const o=ombra(s,0,R.y+8,190),p=ilPesce(s,{x:0,y:0,k:1.02,z:30,P:{bocca:'smile'}}),v=s.layer({x:0,y:0,z:28,box:[-110,-150,110,20],res:1.2,draw:g=>O.valigia(g,0,0,150)});
   s.upd=(t,t2)=>{cam(s,t,'indietro');const k=clamp(t2/1.15),h=k<1?Math.abs(Math.sin(k*3*3.14)):0;p.x=lerp(-160,400,k);p.y=R.y-96-h*92;p.rot=(k<1?Math.cos(k*3*3.14)*.12:0);o.x=p.x;o.alpha=1-h*.5;v.x=p.x-178;v.y=R.y-6-h*70;v.rot=p.rot*1.4;p.P.occhio=[.9,-.5];};return s;};
 
-export const nome=(d,c)=>{const s=new Shot();V.porto(s,{primo:false,barche:false,molo:1560});const p=ilPesce(s,{x:470,y:1120,k:3.1,z:30,P:{bocca:'smile'}});
-  s.label('pesce del giorno',490,610,{size:104,col:'#1a1714',arrow:'right',len:120,z:70});
+export const nome=(d,c)=>{const s=new Shot();V.porto(s,{primo:false,barche:false,molo:1560});s.full({z:-640,res:.2,draw:g=>g.rect(-200,300,W+400,560,g.lg(0,300,0,860,'rgba(214,230,232,0)','rgba(214,230,232,.72)','rgba(214,230,232,.72)'))});const p=ilPesce(s,{x:470,y:1120,k:3.1,z:30,P:{bocca:'smile'}});
+  s.label('pesce del giorno',500,600,{size:104,col:'#1a1714',arrow:'giu',len:125,dx:2.9,z:70});
   s.upd=(t,t2)=>{cam(s,t,'destra',1.2);const k=t2>c.a('giorno')?1:0;p.P.occhio=t2<.5?[.2,0]:t2<c.a('giorno')?[-.6,-.8]:[.1,.05];p.P.palp=k?.44:.2;p.P.bocca=k?'smile':'flat';p.rot=Math.sin(t2*2.6)*.02-.04*k*passo(t2,c.a('giorno'));};return s;};
 
 const FALSO={papillon:null,col:'#8a9a86',pancia:'#d9d3bd',palp:.42,bocca:'frown'};

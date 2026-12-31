@@ -78,9 +78,10 @@ export class Shot{
   // slow floating paper dust/snow specks: present in nearly every reference shot
   dust({n=V?54:46,col='#ffffff',seed=5,size=3.2,speed=1,a=.75}={}){const r=rng(seed),ps=[...Array(n)].map(()=>({x:r()*(W+180)-90,y:r()*(H+160)-80,s:size*(.45+r()*1.0),vx:(r()-.5)*22,vy:-(4+r()*16),p:r()*6.28,a:a*(.35+r()*.65)}));
     const L=this.full({anim:true,every:1,res:.5,draw:(g,t)=>{for(const p of ps){const x=p.x+(p.vx*t+Math.sin(t*.9+p.p)*10)*speed,y=((p.y+p.vy*t*speed+80)%(H+160)+H+160)%(H+160)-80;g.el(x,y,p.s,p.s,rgba(col,p.a*(.7+.3*Math.sin(t*2+p.p))));}}});return L;}
-  /* name label in the reference's exact manner: lowercase bold grotesque + curled arrow; no box. (x,y)=text centre; arrow drops from under the text and points to dir */
-  label(text,x,y,{size=clamp(620/(text.length*.56),104,168),col='#f7f3ea',arrow='right',z=60,len=150}={}){const w=text.length*size*.56;const d=arrow==='right'?1:-1;
+  /* name label in the reference's exact manner: lowercase bold grotesque + curled arrow; no box. (x,y)=text centre; arrow: 'right' | 'left' | 'giu' (points straight down at dx*size from the text centre) */
+  label(text,x,y,{size=clamp(620/(text.length*.56),104,168),col='#f7f3ea',arrow='right',z=60,len=150,dx=1.5}={}){const w=text.length*size*.56;const d=arrow==='right'?1:-1;
     return this.layer({x,y,z,box:[-w/2-260,-size,w/2+260,size*2.2],draw:g=>g.cut(p=>{p.text(text,0,0,size,col,{weight:700,ls:-1.5});
+      if(arrow==='giu'){const x=dx*size,y0=size*.6,y1=y0+len;p.curve(`M ${x-size*.42} ${y0} C ${x-size*.5} ${y0+len*.55} ${x-size*.06} ${y0+len*.3} ${x} ${y1}`,size*.075,col);p.poly([[x+size*.03,y1+size*.36],[x-size*.17,y1-size*.04],[x+size*.18,y1-size*.07]],col);return;}
       const ax=d*w*.18,ay=size*.62;p.curve(`M ${ax} ${ay} C ${ax+d*4} ${ay+size*.55} ${ax+d*len*.45} ${ay+size*.66} ${ax+d*len} ${ay+size*.62}`,size*.075,col);
       const hx=ax+d*(len+size*.36),hy=ay+size*.6;p.poly([[hx,hy],[hx-d*size*.42,hy-size*.17],[hx-d*size*.42,hy+size*.17]],col);},{blur:8,dx:2,dy:3,a:.25})});}
   update(t,f){ // t seconds in shot, f = frame index in shot
