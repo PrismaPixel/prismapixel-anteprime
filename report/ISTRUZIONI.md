@@ -162,7 +162,11 @@ suo sito o del profilo social, sobri.
     si confronta allo stesso modo. Esempio: `{"seo": {"metodo": {"zona": "Bari", "dispositivo": "mobile"}, "posizioni": {"pizzeria bari centro": 7}}, "instagram": {"follower": 1840, "contenuti": 12, "mediana": {"salvataggi_condivisioni": 9}, "migliori": [{"url": "...", "formato": "carosello", "tema": "...", "hook": "...", "resa": 2.6, "data": "AAAA-MM-GG"}]}}`.
     In `migliori` vanno i contenuti del mese che hanno reso almeno il doppio della mediana del cliente: diventano i
     vincitori del piano editoriale (`officina/PIANO-EDITORIALE.md`, sezione 4b). Se nel mese sono uscite delle
-    **riprese**, scrivi la loro resa in `"riprese": [{"url": "...", "vincitore": "<url originale>", "resa": 1.2}]`;
+    **riprese**, scrivi la loro resa in `"riprese": [{"url": "...", "vincitore": "<url originale>", "resa": 1.2}]`.
+    Se il piano ha **test** `in_corso` con tutte e due le varianti uscite da almeno 7 giorni, decidili come in
+    `officina/PIANO-EDITORIALE.md`, sezione 4c, e scrivili in `"test": [{"id": "T1", "stato": "deciso", "vince": "B", "misure": {"A": 10, "B": 14}, "lezione": "..."}]`;
+    salva anche il piano aggiornato in `risultato.piano_editoriale`. Nella pagina, una riga semplice per ogni test
+    deciso ("Abbiamo provato due versioni dello stesso argomento: il video è stato salvato e condiviso più delle slide");
   - `fatti`: 1-3 risultati verificati del mese (`tipo: "risultato"`), ad esempio "In ottobre è passato dal 12° al 7°
     posto per «pizzeria bari centro»";
   - `ecosistema`: aggiorna le aree dei servizi seguiti, con quello che hai verificato;

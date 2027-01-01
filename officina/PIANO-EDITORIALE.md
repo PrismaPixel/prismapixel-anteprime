@@ -26,6 +26,8 @@ ha un calendario o delle rubriche, il piano parte da lì.
 
 Il piano lo crea **il primo agente social** che lavora per il cliente, qualunque sia. Per la prima bozza basta il
 **piano base**: rubriche, mix e le prime 2 settimane di calendario. La versione completa ha 4 settimane.
+Quando crei un piano nuovo, o lo aggiorni dopo 90 giorni o per un canale `dedicato` nuovo, il **primo mese contiene
+i test** della sezione 4c.
 
 ## 2b. Da cosa nasce (è su misura, non un modello)
 
@@ -71,6 +73,9 @@ semplice per il cliente ("In bassa stagione lavorate su prenotazione?").
   "hook": ["schemi di hook che valgono per questo cliente"],
   "vincitori": [],
   "riprese_quota": 0.25,
+  "test": [],
+  "test_quota": "primo mese",
+  "lezioni": [],
   "ricerca": null,
   "misure": {"scoperta": "salvataggi e condivisioni", "fiducia": "commenti e visite al profilo", "contatto": "DM e clic sul link"}
 }
@@ -162,6 +167,11 @@ non mettere due contenuti di contatto di fila. Mai date di eventi, offerte o pre
 - **`video_montaggio`**: il girato c'è già. Abbina ogni video allo spazio più vicino (rubrica, obiettivo) e scrivi
   didascalia e CTA di quello spazio; se nessuno spazio è vicino, scrivilo nelle note.
 
+**Spazi di test** (sezione 4c, campo `"test": "T1-A"` nello spazio): l'agente del formato dello spazio fa la sua
+variante cambiando **solo** la cosa che il test mette alla prova; tema, rubrica, CTA e direzione grafica restano quelli
+dell'altra variante. Se l'altra variante è già fatta, guardala prima (`contesto.cliente.lavori`). Nel `brief.md` e
+nelle note scrivi il test, la variante e cosa cambia.
+
 **Spazi "Ripresa"** (sezione 4b): l'agente del formato dello spazio riceve il vincitore (link, hook, tema) e ne fa
 la versione indicata nello spazio. Guarda l'originale (link o copertina) per capire cosa ha funzionato e lo rifà con
 la direzione grafica attuale: mai lo stesso testo e la stessa grafica. Nella `ripresa` del vincitore scrive lo spazio
@@ -231,6 +241,70 @@ sono meno: mai inventare un vincitore per riempire la quota. In più ogni ripres
 
 **Anche quando non si ripropongono**, i vincitori guidano il piano: le rubriche e i formati che rendono di più per il
 cliente prendono più spazio, e i loro schemi di hook entrano in `hook`.
+
+## 4c. Il primo mese si prova (test A/B)
+
+Ricerca e vincitori dicono cosa ha funzionato **in passato o per altri**. I test dicono cosa funziona **per questo
+cliente adesso**, confrontando due versioni dello stesso contenuto pubblicate negli stessi giorni. Così si capisce se
+un contenuto è andato bene per il formato, per l'hook o per caso.
+
+**Quando**: nel primo mese di un piano nuovo, o aggiornato dopo 90 giorni, o per un canale `dedicato` nuovo. Dopo il
+primo mese: **1 test al mese**, finché ci sono cose da capire. Mai nelle `revisione`.
+Vincenzo o il cliente possono cambiarlo nel brief o con una revisione del piano: `"test_quota": "primo mese"`
+(predefinito), `"sempre"` (1 test al mese anche dopo), `0` (spenti).
+
+**Le regole del confronto** (se ne salta una, il test non vale):
+- **una sola cosa cambia** tra le due varianti; tema, rubrica, canale, CTA e direzione grafica restano uguali;
+- le due varianti escono **nella stessa settimana**, a 2-3 giorni di distanza, alla stessa ora, oppure lo stesso
+  giorno di due settimane di fila;
+- stesso canale: mai un confronto tra Instagram e TikTok;
+- su Instagram, se la variante è un reel, scrivi nello spazio `"reel_di_prova": true`: chi pubblica la carica come
+  **reel di prova** (la vedono prima i non follower), così il confronto non stanca i follower. Lo pubblica il cliente
+  o Vincenzo: l'agente non pubblica mai.
+
+**Cosa si prova, in quest'ordine** (al massimo **3 test** nel primo mese, nelle rubriche di scoperta se possibile):
+1. **formato**: carosello, reel parlato, video animato, video AI, foto. Solo formati che il cliente può davvero
+   tenere nel tempo (`team_tempo`, `volto`, `da_non_mostrare`); se non gira video, niente test con reel parlati;
+2. **hook**: due schemi diversi dalla ricerca o da `hook` (domanda contro numero, errore contro promessa), stesso formato;
+3. poi, se restano spazi: **copertina o primo fotogramma**, **lunghezza** (5 contro 10 slide, 20 contro 40 secondi),
+   **CTA**.
+Non provare ciò che il piano ha già deciso con dati solidi: se un formato è già tra i `vincitori` con resa ≥ 2, parti
+dal secondo punto.
+
+**Quanto spazio**: le due varianti sono spazi normali del calendario (con la loro rubrica), segnati
+`"test": "T1-A"` e `"test": "T1-B"`. Nel primo mese i test occupano **fino a 1 contenuto su 3** del canale principale;
+dopo, 2 contenuti al mese. Non sono contenuti in più: rientrano nella frequenza.
+
+Nel piano:
+`"test": [{"id": "T1", "canale": "instagram", "cosa_cambia": "formato", "tema": "...", "ipotesi": "il reel porta più condivisioni del carosello per questo tema", "varianti": [{"nome": "A", "spazio": "S1-mar", "versione": "carosello 7 slide, hook domanda", "url": null, "misura": null, "resa": null}, {"nome": "B", "spazio": "S1-gio", "versione": "reel parlato 25 s, stesso hook", "reel_di_prova": true, "url": null, "misura": null, "resa": null}], "stato": "in_corso", "vince": null, "lezione": ""}]`
+
+**Come si decide**:
+- si misura quando **tutte e due** le varianti hanno almeno **7 giorni**, con la misura e gli strumenti di
+  `officina/SOCIAL-MISURE.md` (prima gli insights del cliente, poi i dati pubblici);
+- lo fa **il primo agente social o il report mensile** che lavora per il cliente dopo quei 7 giorni. Per trovare i
+  contenuti pubblicati confronta data, prima riga della didascalia e hook con i contenuti letti; se non li trova,
+  scrive `"url": "da collegare"` e nelle note chiede a Vincenzo i due link;
+- **vince** la variante che ha almeno il **30% in più** dell'altra sulla misura del canale (es. 13 contro 10
+  salvataggi + condivisioni). Sotto il 30% è `"pari"`: nessuna conclusione, quella cosa si può riprovare una volta con un
+  altro tema. Con meno di 5 sulla misura in tutte e due le varianti è `"troppo_pochi_dati"`: si riprova con un tema di
+  scoperta;
+- se la misura non c'è (`null`, dati non disponibili): `"non_misurabile"`, e nelle note scrivi che cosa serve (di
+  solito l'accesso agli insights);
+- senza mediana (account nuovo, meno di 8 contenuti) il test vale lo stesso, perché confronta le due varianti tra loro:
+  scrivi la `misura` e lascia la `resa` a `null`. I contenuti dei test aiutano a costruire la prima mediana.
+
+**Cosa succede dopo**:
+- il test passa a `"deciso"` con `vince` e una `lezione` in una frase ("per i tour, i reel portano il doppio delle
+  condivisioni dei caroselli"), che va anche in `lezioni`;
+- la lezione cambia il piano dalle settimane successive: il formato che vince prende più spazi in quella rubrica;
+  l'hook che vince entra in `hook`; quello che perde non si ripete in quella rubrica per 60 giorni;
+- se la variante che vince ha anche **resa ≥ 2**, è un vincitore e va in `vincitori` (sezione 4b);
+- una lezione vale per il canale e per la rubrica in cui è stata provata, non per tutto il piano.
+
+**Nella pagina del cliente**: nella sezione del piano, un riquadro **"Cosa proviamo il primo mese"** con i test in
+parole semplici ("Stesso argomento, due versioni: una a slide e una in video. Teniamo quella che la gente salva e
+condivide di più."). Quando ci sono lezioni: **"Cosa abbiamo imparato"**, una riga ciascuna. Mai promesse di
+risultati e mai numeri dei test di altri clienti.
 
 ## 5. Ricerca di viralità: inclusa nel piano, ma non sempre
 
